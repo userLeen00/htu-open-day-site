@@ -50,18 +50,19 @@ $('c-skip').onclick = () => { const i = cur + 1; if (walk.run) walk.next(); else
 /* ---- the voice ---- */
 const au = $('au'); let lip = null, track = null, ballot = null, walk = null;
 const hush = () => { au.pause(); lip = null; X.talking = false; N.pose('rest'); N.happyT = 0; ballot && ballot.stop(); };
-const load = src => { if (!au.src.endsWith(src)) au.src = src; }, begin = (q, at, own) => { track = q; load(q.src); au.currentTime = at; au.play().catch(e => { if (e.name === 'AbortError' || track !== q) return; own ? hush() : walk.blocked(); }); };
+const load = src => { if (!au.src.endsWith(src)) au.src = src; }, begin = (q, at, own) => { track = q; load(q.src); au.currentTime = at; au.play().catch(e => { if (e.name === 'AbortError' || track !== q) return; own ? hush() : e.name === 'NotAllowedError' ? ask() : walk.blocked(); }); };
 const speak = (q, at = 0) => { au.pause(); begin(q, at, false); }, ballotSay = q => { hush(); lip = q.lip; begin(q, 0, true); }; // her tour, and the four voices people choose from
 au.onended = () => { if (lip) hush(); else walk.ended(); };
 
 /* ---- the first moment. The tour starts by itself, always with sound. Browsers allow sound only after one click or key, unless the visitor was here before:
    so we ask the browser, and only when it says no there is one line that asks for a click, anywhere. A click while things are loading counts too ---- */
 let waiting = false, may = false, goTo = null; const gate = v => { if (v === waiting) return; waiting = X.hold = v; $('gate').hidden = !v; doc.classList.toggle('waiting', v); document.body.classList.toggle('gate', v); };
-const unlock = () => { au.src = 'assets/audio/tour2/hero1.mp3'; au.volume = 0; return au.play().then(() => true, () => false).then(ok => { if (waiting) { au.pause(); au.currentTime = 0; } au.volume = 1; return ok; }); };
+const unlock = () => { au.src = 'assets/audio/tour2/hero1.mp3'; au.volume = .02; /* not 0: Safari lets a silent player start, and that would say nothing about real sound */ return au.play().then(() => true, () => false).then(ok => { if (waiting) { au.pause(); au.currentTime = 0; } au.volume = 1; return ok; }); };
 const go = () => { if (!waiting) return; gate(false); const i = goTo ? IDS.indexOf(goTo) : where()[0]; if (i > 0) walk.go(walk.lines.find(l => l.c === i).id); else walk.start(); };
 const tapped = async e => { if (!waiting || e.metaKey || e.ctrlKey || e.altKey || e.key === 'Escape') return; const a = e.target.closest?.('[data-go]'); if (a) goTo = a.dataset.go; const stay = e.key === 'Tab' || (e.type === 'click' || e.key === 'Enter' || e.key === ' ') && e.target.closest?.('#lang,#burger,[data-light]'); sfx.start(); may = await unlock() || may; if (may && window.site.all && !stay) go(); };
 for (const e of ['click', 'keydown']) addEventListener(e, tapped, true);
-const opened = async () => { if (!may) may = await unlock(); if (may) go(); else { $('g-bar').hidden = true; $('g-tap').hidden = false; } };
+const ask = () => { may = false; if (!waiting) { walk.pause(); gate(true); } $('g-bar').hidden = true; $('g-tap').hidden = false; }; // the browser said no: one click, anywhere
+const opened = async () => { if (!may) may = await unlock(); if (may) go(); else if (waiting) ask(); };
 
 /* ---- clubs ---- */
 const cl = $('clubs-list'); CLUBS.forEach((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.club = i; b.lang = 'en'; b.dir = 'ltr'; cl.append(b); b.onclick = () => pickClub(+b.dataset.club === club ? -1 : i); }); let club = -1;

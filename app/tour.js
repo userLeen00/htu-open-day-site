@@ -76,7 +76,7 @@ export function guide({ script, old, fresh }, h) {
     const [c, p] = h.where(), v = Math.abs(scrollY - ly) / Math.max(dt, .001); ly = scrollY; still = v < 120 ? still + dt : 0;
     if (st === 'done') { if (c !== P.l.c || c === N - 1 && p > .995) free(); return; }
     if (fade) { fade.t += dt; h.volume(1 - clamp(fade.t / .16)); if (fade.t >= .18) { const f = fade.then; fade = null; h.hush(); h.volume(1); f(); } return; }
-    if (st === 'hand') { if (pin !== null && Math.abs(scrollY - pin) > 60) { pin = null; g = lineAt(c, p); }
+    if (st === 'hand') { if (pin !== null && Math.abs(scrollY - pin) > 60) { pin = null; g = P && P.l.c !== c ? -1 : lineAt(c, p); /* another page: its own words are still to come */ }
       if (pin === null) { if (P && P.l.c !== c && phase === 'talk' && !h.moving()) { quick(() => { phase = 'over'; h.cue('clear'); }); if (fade) return; }
         const j = lineAt(c, p); if (j !== g && still > .25 && !h.moving() && !h.free(c)) { const l = LN[j], cur = LN[g], L = l.at[1] - l.at[0], deep = !cur || cur.c !== c ? 1 : (j > g ? p - l.at[0] : l.at[1] - p) / L; if (deep > (heard.has(j) ? .2 : .04)) quick(() => { open(j); wait(); draw(); }); } } }
     if (st !== 'auto' && st !== 'hand' || !P) return;
