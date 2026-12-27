@@ -1,0 +1,197 @@
+{
+ "openday": [
+  {
+   "id": "open1",
+   "ar": "وصلنا على اليوم اللي بتستنّوه: الـ Open Day! تخيّلوا حالكم فايتين من الباب هلأ، إنتو وأهلكم. أول إشي، خدوا دوركم من تطبيق بلادور.",
+   "en": "We have reached the day you are waiting for: Open Day! Imagine you are walking in right now, you and your family. First, take your turn in the Balador app."
+  },
+  {
+   "id": "open2",
+   "ar": "يلا، طيروا معي على الـ Soft Area! بالنص كنبايات ترتاحوا عليها، وحواليها كل البوثات. على كل طاولة طلاب ومشاريع بنوها بإيدهم: قرّبوا، وجرّبوا، واسألوا.",
+   "en": "Come on, fly with me to the Soft Area! In the middle there are sofas to rest on, with all the booths around them. At every table there are students and projects they built themselves: come close, try things and ask."
+  },
+  {
+   "id": "open3",
+   "ar": "هاد بوث الهندسة. بتحبوا تفكّوا الأشياء وترجعوا تركّبوها؟ هاد مكانكم! اسألوهم: شو أول إشي بنيتوه؟ وخلّوهم يورجوكم سيارة الـ STEM والدرون.",
+   "en": "This is the engineering booth. Do you love taking things apart and putting them back together? This is your place! Ask them: what was the first thing you built? And have them show you the STEM car and the drone."
+  },
+  {
+   "id": "open4",
+   "ar": "وهاد بوث الـ Computing. محتارين بين الـ Computer Science والـ Cyber Security؟ احكوا مع طالب من كل تخصص، واسألوه: كيف يومك؟ وشو أكتر مادة حبّيتها؟ هيك بتعرفوا وين بتلاقوا حالكم. وللأهل: الدكاترة كمان موجودين! اسألوهم عن الخطة، وعن التدريب بالشركات، وعن الشغل بعد التخرّج.",
+   "en": "And this is the computing booth. Torn between Computer Science and Cyber Security? Talk to a student from each and ask: what is your day like, and which course did you love most? That is how you find where you belong. For parents: the professors are here too! Ask them about the study plan, the company training and jobs after graduation."
+  },
+  {
+   "id": "open5",
+   "ar": "وهون بوثات الطلاب والـ Clubs! شوفوا مين بحب نفس الإشي اللي بتحبوه، واسألوهم كيف بتسجّلوا معهم.",
+   "en": "And here are the student and club booths! Find who loves the same thing you love, and ask them how to join."
+  },
+  {
+   "id": "open6",
+   "ar": "وهاد الـ Theater! إذا في عرض أو كلمة ترحيب، بتلاقوها هون. ادخلوا واقعدوا وين ما بدكم.",
+   "en": "And this is the Theater! If there is a show or a welcome talk, you will find it here. Come in and sit anywhere you like."
+  },
+  {
+   "id": "open7",
+   "ar": "هلأ بنروح عالـ lounge اللي ورا. وبالطريق، هون الحمامات، عشان ما تضيعوا.",
+   "en": "Now we go to the back lounge. On the way, here are the restrooms, so you don't get lost."
+  },
+  {
+   "id": "open8",
+   "ar": "وهون Astrolabe: خدوا قهوتكم قبل ما تكمّلوا اللف!",
+   "en": "And here is Astrolabe: get your coffee before you carry on!"
+  },
+  {
+   "id": "open9",
+   "ar": "وهاي الـ lounge: اقعدوا فيها وارتاحوا شوي.",
+   "en": "And this is the lounge: sit down and rest a little."
+  },
+  {
+   "id": "open10",
+   "ar": "وهيك خلصت جولتنا! صرتوا بتعرفوا الجامعة زيي. بنستنّاكم بالـ Open Day، وأنا بكون عالباب!",
+   "en": "And that is the end of our tour! Now you know the university as well as I do. See you at Open Day. I'll be at the door!"
+  }
+ ],
+ "hero": [
+  {
+   "id": "hero1",
+   "ar": "انزلوا معي شوي شوي، وبكل محطة بحكيلكم شو بتدرسوا، وشو بتبنوا، وشو بتستفيدوا. يلا!",
+   "en": "Scroll down with me, and at every stop I'll tell you what you study, what you build and what you gain. Let's go!"
+  }
+ ],
+ "uni": [
+  {
+   "id": "uni1",
+   "ar": "جامعتنا من مبادرات مؤسسة ولي العهد، وبقلب مجمع الملك الحسين للأعمال. يعني بتدرسوا، والشركات جيرانكم! وهون بتصمّموا، وبتبنوا، وبتجرّبوا، وقبل ما تتخرّجوا بتتدرّبوا بشركة.",
+   "en": "Our university is a Crown Prince Foundation initiative, in the heart of King Hussein Business Park. So you study with companies as your neighbours! Here you design, build and test, and you train in a company before you graduate."
+  },
+  {
+   "id": "uni2",
+   "ar": "هاي الـ Engineering Technology. الـ Mechanical: سيارات، وطيران، ومصانع. الـ Electrical: كهربا، وروبوتات، وأتمتة. الـ Energy: طاقة متجددة وحلول بتوفّر. والـ Industrial: كيف المصنع كله يشتغل أسرع وبجودة أعلى.",
+   "en": "This is Engineering Technology. Mechanical: cars, aviation and factories. Electrical: power, robots and automation. Energy: renewables and solutions that save. And Industrial: how a whole factory runs faster and better."
+  },
+  {
+   "id": "uni3",
+   "ar": "وهون الـ Computing and Informatics! الـ Computer Science: بتعملوا برامج ومواقع. الـ Cyber Security: بتحموا الشبكات والبيانات من الاختراق. الـ Data Science and AI: بتخلّوا الكمبيوتر يتعلّم من البيانات. والـ Game Design: بتعملوا لعبتكم، وحتى بالـ VR!",
+   "en": "And here is Computing and Informatics! Computer Science: you make programs and websites. Cyber Security: you protect networks and data from hackers. Data Science and AI: you make computers learn from data. And Game Design: you make your own game, even in VR!"
+  },
+  {
+   "id": "uni4",
+   "ar": "والـ Built Environment: الـ Architectural بصمّموا المبنى، والـ Civil بخلّوه واقف، وعليهم كمان الطرق وشبكات المي. من أول رسمة لآخر طابق!",
+   "en": "And the Built Environment: Architectural engineers design the building, Civil engineers keep it standing, and look after roads and water networks too. From the first sketch to the last floor!"
+  },
+  {
+   "id": "uni5",
+   "ar": "وهاي الكلية إلنا كلنا، شو ما كان تخصصكم! الـ Social and Basic Sciences. رياضيات وفيزيا بتأسّسكم صح. ولغات: إنجليزي، وفرنسي، وألماني، وإسباني، وغيرهم. بالـ Entrepreneurship Bootcamp بتحوّلوا الفكرة لمشروع، وبالـ Leadership Camp بتتعلّموا تقودوا فريق. يعني بتتخرّجوا وإنتو بتعرفوا تحكوا، وتقنعوا، وتقودوا.",
+   "en": "And this school is for all of us, whatever your major! Social and Basic Sciences. Maths and physics give you a strong base. Languages: English, French, German, Spanish and more. In the Entrepreneurship Bootcamp you turn an idea into a business, and in the Leadership Camp you learn to lead a team. So you graduate knowing how to speak, convince and lead."
+  }
+ ],
+ "stem": [
+  {
+   "id": "stem1",
+   "ar": "سامعين هالصوت؟ هاي سيارة الـ STEM! بتبدأ قطع على الطاولة: هيكل، ومواتير، وعجال، وبطاريات، وأردوينو، وحسّاسات. وطلاب سنة أولى همّ اللي بركّبوها!",
+   "en": "Hear that? This is the STEM car! It starts as parts on a table: a chassis, motors, wheels, batteries, an Arduino and sensors. And first-year students put it together!"
+  },
+  {
+   "id": "stem2",
+   "ar": "وهلأ عالطريق! الحسّاسات بتقيس البعد عن الحيط، والكود تبعكم بقرّر وين تلفّ.",
+   "en": "Now to the road! The sensors measure the distance to the wall, and your code decides where to turn."
+  },
+  {
+   "id": "stem3",
+   "ar": "وما حدا بشتغل لحاله! بتكونوا فريق، وبتفوتوا عالـ Makerspace والـ Hackerspace: طابعات ثلاثية الأبعاد، وقصّ ليزر، وعدّة، وقطع بتستعيروها. ومعكم المهندسين ومدرّسين المادة، خطوة بخطوة.",
+   "en": "And nobody works alone! You are a team, with access to the Makerspace and the Hackerspace: 3D printers, laser cutters, tools, and parts you can borrow. The engineers and your course instructors are with you, step by step."
+  },
+  {
+   "id": "stem4",
+   "ar": "وصلت! وهيك بتتعلّموا ميكانيك، وكهربا، وبرمجة، وشغل فريق، كلهم بمشروع واحد.",
+   "en": "It made it! And that is how you learn mechanics, electronics, coding and teamwork, all in one project."
+  }
+ ],
+ "foc": [
+  {
+   "id": "foc1",
+   "ar": "هاي مادة الـ FOC، يعني Fundamentals of Computing. مادة كود أساسية بتاخدها كل التخصصات! هون بتكتبوا أول كود إلكم، بلغة Python. وما تخافوا إذا هاي أول مرة!",
+   "en": "This is FOC, Fundamentals of Computing. It is a basic coding course that every major takes! Here you write your first code, in Python. And do not worry if this is your first time!"
+  },
+  {
+   "id": "foc2",
+   "ar": "شو بتستفيدوا؟ بتتعلّموا تفكّروا خطوة خطوة، وتقسّموا المشكلة الكبيرة لمشاكل صغيرة، وتلاقوا الغلط وتصلّحوه. وهي الأساس لمواد البرمجة اللي بعدها. هلأ دوركم: اكتبوا الكود، وأنا بمشي عليه!",
+   "en": "What do you gain? You learn to think step by step, split a big problem into small ones, and find a mistake and fix it. It is the base for the programming courses that follow. Your turn: write the code, and I'll follow it!"
+  }
+ ],
+ "design": [
+  {
+   "id": "design1",
+   "ar": "وبالـ Engineering Design، بتبدأوا بمشكلة حقيقية. مثلاً: كيف نقطف الفاكهة بدون ما نخرّبها؟ بتفهموا المشكلة، وبترسموا أفكار، وبتنقّوا أحسن وحدة، وبتبنوها.",
+   "en": "In Engineering Design you start with a real problem. For example: how do we pick fruit without bruising it? You understand the problem, sketch ideas, choose the best one and build it."
+  },
+  {
+   "id": "design2",
+   "ar": "وبالآخر بتعرضوا جهازكم قدّام الناس، وفي تصويت وكاس! بتطلعوا من هاي المادة وإنتو بتعرفوا تحلّوا مشكلة من الصفر، وتشتغلوا فريق، وتشرحوا فكرتكم بثقة.",
+   "en": "At the end you show your device to people, with a vote and a cup! You leave this course able to solve a problem from zero, work as a team and explain your idea with confidence."
+  }
+ ],
+ "drone": [
+  {
+   "id": "drone1",
+   "ar": "وصلنا على الـ Drones Lab! هون بتركّبوا الدرون قطعة قطعة: الهيكل، والأذرع، والمراوح، والبطارية، والكاميرا.",
+   "en": "We are at the Drones Lab! Here you build a drone piece by piece: the frame, the arms, the propellers, the battery and the camera."
+  },
+  {
+   "id": "drone2",
+   "ar": "وقبل ما تطير جد، بتتدرّبوا على الـ simulator. بتوقعوا عشرين مرة، وما بنكسر ولا إشي!",
+   "en": "And before it flies for real, you train on the simulator. You crash twenty times, and nothing breaks!"
+  },
+  {
+   "id": "drone3",
+   "ar": "وهلأ طرنا! بتوازنوها، وبتمرّقوها من الحلقات. وفي ورشات، وسباقات درونز، الطلاب نفسهم ببنوا وببرمجوا وبسوقوا فيها.",
+   "en": "And now we fly! You balance it and take it through the hoops. There are workshops and drone races where the students themselves build, program and pilot."
+  },
+  {
+   "id": "drone4",
+   "ar": "يعني تصميم، وبرمجة، وطيران، كلهم بمختبر واحد. شوفوا ورا!",
+   "en": "So design, coding and flying, all in one lab. Look behind me!"
+  }
+ ],
+ "ring": [
+  {
+   "id": "ring0",
+   "ar": "ومن الفعاليات اللي بعملوها الطلاب كمان: ببنوا روبوتات من الصفر، وبشاركوا فيها بمسابقات محلية وعالمية، زي الـ Robot Sumo والـ RoboFight!",
+   "en": "Here is another thing students do: they build robots from zero, and take them to competitions here and abroad, like Robot Sumo and RoboFight!"
+  },
+  {
+   "id": "ring1",
+   "ar": "اسمعوا الجمهور! هاي الـ Robot Sumo. روبوتين وحلبة، واللي بطلع برّا الخط خسران! بالبطولة الوطنية الرابعة، شارك أكتر من ميتين وتلاتين فريق، وفريق من جامعتنا أخد اللقب!",
+   "en": "Listen to the crowd! This is Robot Sumo. Two robots, one ring, and whoever crosses the line loses! More than 230 teams joined the fourth national championship, and a team from our university took the title!"
+  },
+  {
+   "id": "ring2",
+   "ar": "وهاد الـ RoboFight! روبوتات قتال، الطلاب بصمّموها وببنوها بإيدهم. واحد بلفّ، وواحد بقلب، والشرار بطير! وكل ضربة بتعلّمكم وين لازم تقوّوا التصميم.",
+   "en": "And this is RoboFight! Combat robots, designed and built by students. One spins, one flips, and the sparks fly! Every hit teaches you where to make the design stronger."
+  }
+ ],
+ "clubs": [
+  {
+   "id": "clubs1",
+   "ar": "وبعد المحاضرات؟ هون بتلاقوا صحابكم! بتحبوا الكود؟ في الـ GDG. الروبوتات؟ الـ IEEE RAS. بتعزفوا؟ الـ Music Club. بترسموا؟ الـ Art Club. وفي أفلام، وشطرنج، ومناظرات، وفضا، وألعاب، وأكتر بكتير! نقّوا اللي بشبهكم.",
+   "en": "And after lectures? This is where you find your friends! Love code? There is GDG. Robots? IEEE RAS. You play music? The Music Club. You draw? The Art Club. And there is film, chess, debate, space, games and much more! Pick the one that feels like you."
+  },
+  {
+   "id": "clubs2",
+   "ar": "وكل هاد وراه الـ Student Affairs. عندهم تلتعشر فريق رياضي: باسكت، وفوتبول، وتايكواندو، وغيرهم. وفي فرقة موسيقى، وكشافة، وتطوّع، و HTU MUN. يعني الجامعة مش بس دراسة!",
+   "en": "Behind all of this is Student Affairs. They have thirteen sport teams: basketball, football, taekwondo and more. There is a music band, scouts, volunteering and HTU MUN. University is not only studying!"
+  }
+ ],
+ "world": [
+  {
+   "id": "world1",
+   "ar": "هون الـ International Relations Office. همّ اللي بنظّموا الـ International Week: ثقافات، ولغات، وناس من كل العالم، وكلهم عنّا بالجامعة!",
+   "en": "This is the International Relations Office. They run International Week: cultures, languages and people from all over the world, all here on campus!"
+  },
+  {
+   "id": "world2",
+   "ar": "وعن طريقهم، بتقدّموا على فصل تبادل برّا الأردن! فرنسا، وإسبانيا، وإيطاليا، وألمانيا، وخيارات أكتر. بتدرسوا فصل هناك، وبترجعوا بلغة أقوى، وصحاب جداد، وخبرة ما بتنتسى.",
+   "en": "And through them you can apply for an exchange semester outside Jordan! France, Spain, Italy, Germany and more options. You study a semester there and come back with a stronger language, new friends and an experience you won't forget."
+  }
+ ]
+}

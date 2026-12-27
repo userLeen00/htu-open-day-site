@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فريق الترحيب في HTU: بروبوزل اليوم المفتوح</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#007FA3; --teal-deep:#00556D; --teal-pale:#D5EBF1;
+  --red:#D7212C; --red-deep:#A9151F;
+  --cream:#FAF8F5; --ink:#112530;
+  --display:'Lalezar','SF Arabic','Geeza Pro',sans-serif;
+  --body:'Readex Pro','SF Arabic','Geeza Pro',system-ui,sans-serif;
+  --out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--teal) var(--cream)}
+body{font-family:var(--body);background:var(--cream);color:var(--ink);line-height:1.7;overflow-x:hidden}
+::selection{background:var(--red);color:var(--cream)}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.15;text-wrap:balance}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--teal);color:var(--cream);min-height:max(660px,100svh);display:flex;flex-direction:column;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(rgba(255,255,255,.16) 1.6px,transparent 2px) 0 0/22px 22px;
+  -webkit-mask:linear-gradient(#000,transparent 65%);mask:linear-gradient(#000,transparent 65%)}
+header{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:1.1rem 0}
+.brand{font-family:var(--display);font-size:1.7rem;line-height:1;text-decoration:none}
+nav{display:flex;align-items:center;gap:clamp(.8rem,2.5vw,2rem);font-size:.95rem}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+.lang{border:1.5px solid currentColor;border-radius:99px;padding:.25rem 1rem;transition:background .2s,color .2s}
+.lang:hover{background:var(--cream);color:var(--teal-deep)}
+.hero-copy{text-align:center;padding-top:clamp(.5rem,4vh,3rem)}
+.hero h1{font-size:clamp(3rem,8.4vw,6rem)}
+.hero p{font-size:clamp(1rem,1.6vw,1.25rem);max-width:46ch;margin:.4rem auto 0}
+.stage{margin-top:auto;position:relative;--H:min(55svh,30vw)}
+.floor{position:absolute;inset:auto 0 0 0;height:74px;background:var(--red)}
+.lineup{position:relative;display:flex;justify-content:center;align-items:flex-end;list-style:none;padding-bottom:40px}
+.fig{position:relative;margin-inline:calc(var(--H) * -.018);animation:rise .9s var(--out) backwards;animation-delay:calc(var(--i) * .11s + .15s)}
+.fig button{display:block;transition:transform .45s var(--out);transform-origin:bottom center}
+.fig img{height:calc(var(--H) * var(--s));width:auto;max-width:none;filter:drop-shadow(0 14px 12px rgba(0,28,38,.35))}
+.fig button:hover,.fig button:focus-visible{transform:translateY(-14px) scale(1.04)}
+.fig .tag{position:absolute;bottom:-32px;left:50%;translate:-50% 0;font-family:var(--display);font-size:clamp(1rem,1.7vw,1.35rem);white-space:nowrap;color:var(--cream)}
+@keyframes rise{from{transform:translateY(46px) scale(.82)}}
+
+.go{display:inline-block;margin-top:1rem;background:var(--cream);color:var(--teal-deep);border-radius:99px;padding:.45rem 1.6rem;font-weight:600;text-decoration:none}
+.go:hover{text-decoration:underline}
+
+/* ---------- scrolling guide ---------- */
+.guide{position:fixed;inset-inline-end:10px;bottom:0;z-index:20;display:flex;align-items:flex-end;gap:.4rem;pointer-events:none}
+.guide>*{pointer-events:auto}
+.bubble{position:relative;max-width:min(290px,62vw);margin-bottom:70px;background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:18px;padding:.8rem 1rem;font-size:.92rem;line-height:1.6;box-shadow:0 14px 30px -12px rgba(9,30,40,.5)}
+.bubble p{padding-inline-end:1.2rem}
+.bubble a{display:inline-block;margin-top:.4rem;font-weight:600;color:var(--red-deep)}
+.bubble .x{position:absolute;top:4px;inset-inline-end:6px;width:26px;height:26px;font-size:1.2rem;line-height:1}
+.g-char img{height:165px;width:auto;max-width:none;filter:drop-shadow(0 8px 8px rgba(0,28,38,.4));animation:rise .5s var(--out)}
+.guide[hidden],.bubble[hidden]{display:none}
+
+/* ---------- lead characters ---------- */
+.lead{padding:clamp(4rem,9vw,7.5rem) 0;scroll-margin-top:0}
+.lead .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,370px);gap:clamp(2rem,6vw,6rem);align-items:center}
+.lead.flip .wrap{grid-template-columns:minmax(260px,370px) minmax(0,1fr)}
+.lead.flip .about{order:2}
+.lead h2{font-size:clamp(4rem,9vw,6rem);line-height:1}
+.school{font-family:var(--display);font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.3;margin-top:.3rem;color:var(--accent)}
+.intro{max-width:52ch;margin-top:1rem;font-size:1.08rem}
+.majors{list-style:none;margin:1.8rem 0 1.6rem;border-top:2px dotted var(--rule)}
+.majors li{border-bottom:2px dotted var(--rule);padding:.55rem 0;font-weight:500;font-size:1.12rem}
+details summary{cursor:pointer;font-weight:500;width:fit-content}
+.script{max-width:58ch;margin-top:.8rem;white-space:pre-line}
+.more{display:inline-block;margin-top:1rem;font-size:.95rem}
+#rana{background:var(--cream);--accent:var(--teal);--rule:rgba(0,127,163,.4);--reel:var(--teal)}
+#omar{background:var(--teal-pale);--accent:var(--red-deep);--rule:rgba(17,37,48,.3);--reel:var(--cream)}
+#noqta{background:var(--ink);color:var(--cream);--accent:#6FD3EC;--rule:rgba(111,211,236,.35);--reel:var(--teal-deep)}
+
+/* ---------- reel preview ---------- */
+.reel{position:relative;aspect-ratio:9/16;width:100%;max-width:370px;justify-self:center;border-radius:28px;overflow:hidden;background:var(--reel);box-shadow:0 30px 60px -25px rgba(9,30,40,.55);color:var(--cream)}
+.reel::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.2) 1.6px,transparent 2px) 0 0/20px 20px}
+#omar .reel::before{background-image:radial-gradient(rgba(0,127,163,.22) 1.6px,transparent 2px)}
+.reel .who{position:absolute;left:50%;translate:-50% 0;bottom:27%;height:var(--rh);width:auto;max-width:96%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 16px 14px rgba(0,28,38,.35))}
+.reel .low{position:absolute;inset:auto 0 0 0;height:30%;background:var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;padding:.8rem 1.1rem 2.6rem}
+#noqta .reel .low{background:var(--red)}
+.cap{font-family:var(--display);font-size:clamp(1.3rem,2.2vw,1.55rem);line-height:1.4}
+.cap.in{animation:cap .45s var(--out)}
+@keyframes cap{from{opacity:.35;transform:translateY(12px)}}
+.bars{position:absolute;top:14px;inset-inline:14px;display:flex;gap:5px;z-index:2}
+.bars i{flex:1;height:4px;border-radius:4px;background:rgba(17,37,48,.3);overflow:hidden}
+.bars i::after{content:"";display:block;height:100%;width:0;background:var(--cream)}
+.bars i.done::after{width:100%}
+.bars i.now::after{animation:fill var(--d) linear forwards}
+.reel.paused .bars i.now::after{animation-play-state:paused}
+#omar .bars i::after{background:var(--red)}
+@keyframes fill{to{width:100%}}
+.play{position:absolute;top:30px;inset-inline-end:14px;width:58px;height:58px;box-shadow:0 6px 16px rgba(0,28,38,.35);border-radius:50%;background:var(--cream);color:var(--ink);display:grid;place-items:center;z-index:2;transition:transform .2s var(--out)}
+.play:hover{transform:scale(1.08)}
+.play svg{width:24px;height:24px;fill:currentColor}
+.play .pa,.reel:not(.paused) .play .pl{display:none}
+.reel:not(.paused) .play .pa{display:block}
+.note{position:absolute;top:30px;inset-inline-start:16px;font-size:.72rem;z-index:2;opacity:.9}
+
+.pick button{border:1.5px solid currentColor;border-radius:99px;padding:.2rem 1.1rem;font-size:.92rem}
+.pick button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+
+/* ---------- rest of the team ---------- */
+.team{padding:clamp(4rem,9vw,7rem) 0 0;background:var(--cream);text-align:center}
+.team h2{font-size:clamp(2.4rem,5vw,4rem)}
+.tabs{display:flex;justify-content:center;gap:.6rem;margin-top:1.4rem;flex-wrap:wrap}
+.tabs button{font-family:var(--display);font-size:1.3rem;padding:.15rem 1.6rem}
+.panel{display:grid;grid-template-columns:1fr minmax(240px,400px) 1fr;align-items:end;gap:1.5rem;margin-top:1rem}
+.panel figure{height:460px;display:flex;align-items:flex-end;justify-content:center;border-bottom:14px solid var(--red)}
+.panel img{max-height:100%;max-width:100%;object-fit:contain;animation:rise .6s var(--out)}
+.panel .side{align-self:center;text-align:start;max-width:34ch}
+.panel .side.b{justify-self:end}
+.panel h3{font-size:1.9rem;color:var(--teal)}
+
+/* ---------- idea ---------- */
+.idea{background:var(--red);color:var(--cream);padding:clamp(4rem,9vw,7.5rem) 0}
+.idea h2{font-size:clamp(2.8rem,6.5vw,5rem);max-width:15ch}
+.idea .why{max-width:56ch;margin-top:1.2rem;font-size:1.15rem}
+.ways{list-style:none;margin-top:3rem}
+.ways li{display:grid;grid-template-columns:minmax(180px,320px) 1fr;gap:1rem 3rem;align-items:baseline;padding:1.6rem 0;border-top:2px dotted rgba(250,247,242,.55)}
+.ways h3{font-size:clamp(1.9rem,3.6vw,2.8rem)}
+.ways p{max-width:60ch}
+
+/* ---------- photos ---------- */
+.photos{padding:clamp(4rem,9vw,7rem) 0}
+.photos h2{font-size:clamp(2.4rem,5vw,4rem)}
+.photos .wrap>p{max-width:56ch}
+.shots{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:230px 230px;gap:1rem;margin-top:2rem}
+.shot{position:relative;border-radius:18px;overflow:hidden;background:radial-gradient(rgba(0,127,163,.35) 1.8px,transparent 2.2px) 0 0/20px 20px,var(--teal-pale);display:grid;place-items:center;text-align:center;padding:1rem;font-weight:500;color:var(--teal-deep)}
+.shot:first-child{grid-row:span 2}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* ---------- close ---------- */
+.close{background:var(--ink);color:var(--cream);padding:clamp(4rem,9vw,7rem) 0 2.5rem}
+.close h2{font-size:clamp(2.4rem,5vw,4rem)}
+.close ul{list-style:none;margin-top:1.6rem;columns:2;column-gap:4rem}
+.close li{break-inside:avoid;padding:1rem 0;border-top:2px dotted rgba(111,211,236,.4)}
+.close li b{display:block;font-family:var(--display);font-weight:400;font-size:1.5rem;color:#6FD3EC}
+.fine{margin-top:3.5rem;font-size:.85rem;opacity:.85;max-width:75ch}
+
+@media (max-width:820px){
+  nav a:not(.lang):not(.tour){display:none}
+  .g-char img{height:96px}
+  .bubble{margin-bottom:34px;font-size:.82rem;padding:.6rem .8rem}
+  .hero-copy{padding-bottom:1.5rem}
+  .stage{--H:min(27svh,52vw)}
+  .lineup{flex-wrap:wrap;row-gap:44px}
+  .lineup::after{content:"";flex-basis:100%;height:0;margin-top:-44px}
+  .fig{order:1}
+  .fig.extra{order:-1}
+  .lead .wrap,.lead.flip .wrap{grid-template-columns:1fr}
+  .lead.flip .about{order:0}
+  .panel{grid-template-columns:1fr}
+  .panel figure{order:-1;height:380px}
+  .panel .side,.panel .side.b{justify-self:center;text-align:center}
+  .panel .side.b{padding-bottom:2.5rem}
+  .ways li{grid-template-columns:1fr}
+  .shots{grid-template-columns:1fr;grid-template-rows:repeat(3,200px)}
+  .shot:first-child{grid-row:auto}
+  .close ul{columns:1}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+<link rel="preload" href="brand/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="brand/leen.css">
+</head>
+<body>
+<script src="brand/leen.js" data-foot></script>
+
+<div class="hero" id="top">
+  <header class="wrap">
+    <a class="brand" href="index.html" dir="ltr">HTU</a>
+    <nav>
+      <a href="index.html" data-en="Home">الرئيسية</a>
+      <a href="#rana" data-en="Videos">الفيديوهات</a>
+      <a href="#team" data-en="The team">الفريق</a>
+      <a href="#idea" data-en="The idea">الفكرة</a>
+      <a class="tour" href="index.html#openday" data-en="Building tour">جولة بالمبنى</a>
+      <button class="lang" id="lang" type="button" lang="en">English</button>
+    </nav>
+  </header>
+  <div class="hero-copy wrap">
+    <h1 data-en="Welcome to HTU">أهلاً فيكم بـ HTU</h1>
+    <p data-en="Six characters who welcome new students on Open Day and introduce them to their university. A first proposal.">ستة كاركترز بيستقبلوا الطلاب الجدد باليوم المفتوح وبيعرّفوهم على جامعتهم. بروبوزل مبدئي.</p>
+    <a class="go" href="index.html#openday" data-en="Take the building tour">خدوا جولة بالمبنى</a>
+  </div>
+  <div class="stage">
+    <div class="floor"></div>
+    <ul class="lineup" id="lineup"></ul>
+  </div>
+</div>
+
+<main>
+  <div id="leads"></div>
+
+  <section class="team" id="team">
+    <div class="wrap">
+      <h2 data-en="The rest of the team">وباقي الفريق</h2>
+      <div class="tabs pick" role="tablist" id="tabs"></div>
+      <div class="panel" role="tabpanel">
+        <div class="side a"><h3 id="p-role"></h3><p id="p-pers"></p></div>
+        <figure><img id="p-img" src="assets/bolt.png" alt=""></figure>
+        <div class="side b"><h3 data-en="What they carry">شو معه</h3><p id="p-kit"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="idea" id="idea">
+    <div class="wrap">
+      <h2 data-en="Who welcomes a new student?">مين بيستقبل الطالب الجديد؟</h2>
+      <p class="why" data-en="On Open Day, new students want to understand the university before they choose. Today no character walks with them through it. We suggest a team that looks like HTU, speaks Arabic and English, and shows up in three places.">باليوم المفتوح، الطالب الجديد بدّه يفهم الجامعة قبل ما يختار. واليوم ما في شخصية ترافقه بهالرحلة. منقترح فريق بيشبه HTU، بيحكي عربي وإنجليزي، وبيطلع بثلاث أماكن.</p>
+      <ul class="ways">
+        <li><h3 data-en="Reels">ريلز</h3><p data-en="Each lead has a short video: who they are, their school, and its majors. Arabic first, then English. Posted before Open Day.">كل كاركتر رئيسي إله فيديو قصير: مين هو، وشو كليته، وشو تخصصاتها. بالعربي أول وبعدين بالإنجليزي، وبينزلوا قبل اليوم المفتوح.</p></li>
+        <li><h3 data-en="A section on the website">قسم بموقع الجامعة</h3><p data-en="A warm page for new students: the characters guide them, next to real photos of students and the campus.">صفحة دافية للطلاب الجدد: الكاركترز بيدلّوهم، وجنبهم صور حقيقية للطلاب والحرم، عشان يحسّوا حالهم ببيتهم.</p></li>
+        <li><h3 data-en="Open Day itself">اليوم المفتوح نفسه</h3><p data-en="Screens, signs and stickers: each character stands where their school is, so visitors find their way.">شاشات ولافتات وستيكرز: كل كاركتر واقف عند كليته، فالزائر بيعرف وين يروح.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="photos" id="photos">
+    <div class="wrap">
+      <h2 data-en="Photos from home">صور من بيتنا</h2>
+      <p data-en="The characters open the door. Real students and real places make it feel like home.">الكاركترز بيفتحوا الباب، بس الطلاب الحقيقيين والأماكن الحقيقية هم اللي بيخلّوها بيت.</p>
+      <div class="shots">
+        <div class="shot"><span data-en="A real photo goes here: students working in a lab">هون صورة حقيقية: طلاب بالمختبر</span><img src="assets/campus/1.jpg" alt="" onerror="this.remove()"></div>
+        <div class="shot"><span data-en="A real photo goes here: the campus">هون صورة حقيقية: الحرم الجامعي</span><img src="assets/campus/2.jpg" alt="" onerror="this.remove()"></div>
+        <div class="shot"><span data-en="A real photo goes here: Open Day">هون صورة حقيقية: اليوم المفتوح</span><img src="assets/campus/3.jpg" alt="" onerror="this.remove()"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="close" id="asks">
+  <div class="wrap">
+    <h2 data-en="What we need to go on">شو بنحتاج عشان نكمّل</h2>
+    <ul>
+      <li><b data-en="A yes on the characters">موافقة على الكاركترز</b><span data-en="Names, looks and roles.">الأسماء والأشكال والأدوار.</span></li>
+      <li><b data-en="Real photos">صور حقيقية</b><span data-en="Students, labs and the campus, with permission from those in them.">طلاب ومختبرات والحرم، بموافقة اللي بالصور.</span></li>
+      <li><b data-en="A review of the scripts">مراجعة النصوص</b><span data-en="Each school checks what its character says.">كل كلية تتأكد من اللي بيحكيه الكاركتر تبعها.</span></li>
+      <li><b data-en="A decision on voices">قرار بالأصوات</b><span data-en="AI voices for the prototype, or student volunteers for the final films.">أصوات ذكاء اصطناعي للنسخة التجريبية، أو طلاب متطوعين للفيديوهات النهائية.</span></li>
+    </ul>
+    <p class="fine" data-en="First draft, December 2026. The character images are AI-generated. School and major names come from htu.edu.jo. The logo mark on the clothing is a placeholder until the official logo is used.">مسودة أولى، كانون الأول 2026. صور الكاركترز مولّدة بالذكاء الاصطناعي. أسماء الكليات والتخصصات من موقع htu.edu.jo. الشعار على الملابس مؤقت لحد ما نستخدم الشعار الرسمي.</p>
+  </div>
+</footer>
+
+<div class="guide" id="guide" hidden>
+  <div class="bubble" id="g-bubble" aria-live="polite">
+    <p id="g-text"></p>
+    <a href="index.html#openday" id="g-link"></a>
+    <button class="x" type="button" id="g-x">×</button>
+  </div>
+  <button class="g-char" type="button" id="g-char"><img id="g-img" src="assets/noqta.png" alt=""></button>
+</div>
+
+<script>
+const LINE=[ // order in the hero, right to left in Arabic
+  {id:'saqr',s:.66,extra:1,ar:'صقر',en:'Saqr'},
+  {id:'yazan',s:.93,extra:1,ar:'يزن',en:'Yazan'},
+  {id:'rana',s:1,ar:'رنا',en:'Rana'},
+  {id:'noqta',s:.56,ar:'نقطة',en:'Noqta'},
+  {id:'omar',s:1,ar:'عمر',en:'Omar'},
+  {id:'bolt',s:.64,extra:1,ar:'بولت',en:'Bolt'}
+];
+
+const LEADS=[
+ {id:'rana',voice:'msa',rh:'64%',ar:'رنا',en:'Rana',
+  school:['كلية الهندسة التكنولوجية','School of Engineering Technology'],
+  intro:['طالبة واثقة وبتحب تبني. بتاخدكم على مختبر الروبوتات ومختبر الدرونز والمشاغل الهندسية.','A confident student who loves building. She takes you to the Robotics Lab, the Drones Lab and the engineering workshops.'],
+  majors:[['الهندسة الميكانيكية','Mechanical Engineering'],['الهندسة الكهربائية','Electrical Engineering'],['هندسة الطاقة','Energy Engineering'],['الهندسة الصناعية','Industrial Engineering']],
+  url:'https://htu.edu.jo/schools/set',
+  jo:['أهلين! أنا رَنا،','من كلية الهندسة التكنولوجية بجامعة الحسين التقنية.','عنّا أربع تخصصات: الميكانيك، والكهربا، والطاقة، والصناعي.','وهون الفكرة ما بتضل على الورق،','بنصمّم وبنبني وبنجرّب.','بنستناكم باليوم المفتوح!'],
+  msa:['مَرحباً! أنا رَنا،','من كلّية الهندسة التكنولوجيّة في جامعة الحسين التقنيّة.','لدينا أربعة تخصّصات: الهندسة الميكانيكيّة، والكهربائيّة، وهندسة الطاقة، والهندسة الصناعيّة.','هنا لا تبقى الفكرة على الورق؛','نصمّم ونبني ونجرّب.','ننتظركم في اليوم المفتوح.'],
+  eng:["Hi! I'm Rana,","from the School of Engineering Technology at Al Hussein Technical University.","We have four majors: Mechanical, Electrical, Energy and Industrial Engineering.","Here an idea doesn't stay on paper.","We design, we build and we test.","See you on Open Day!"]},
+ {id:'omar',voice:'jo',rh:'64%',flip:1,ar:'عمر',en:'Omar',
+  school:['كلية الحاسوب والمعلوماتية','School of Computing and Informatics'],
+  intro:['طالب مرح وإيده ما بتهدى. معه الدرون والكلب الآلي، وبيورجيكم كيف التكنولوجيا بتنعمل.','A playful, hands-on student. With a drone and a robot dog, he shows how technology gets made.'],
+  majors:[['علم الحاسوب','Computer Science'],['الأمن السيبراني','Cyber Security'],['علم البيانات والذكاء الاصطناعي','Data Science and Artificial Intelligence'],['تصميم وتطوير الألعاب','Game Design and Development']],
+  url:'https://htu.edu.jo/schools/sci',
+  jo:['مرحبا! أنا عُمَر،','من كلية الحاسوب والمعلوماتية بجامعة الحسين التقنية.','عنّا أربع تخصصات: علم الحاسوب، والأمن السيبراني،','وعلم البيانات والذكاء الاصطناعي، وتطوير وتصميم الألعاب.','وهون ما بنتعلّم بس كيف نستعمل التكنولوجيا، بنتعلّم كيف نعملها.','بنستناكم باليوم المفتوح!'],
+  msa:['مَرحباً! أنا عُمَر،','من كلّية الحاسوب والمعلوماتيّة في جامعة الحسين التقنيّة.','لدينا أربعة تخصّصات: علم الحاسوب، والأمن السيبراني،','وعلم البيانات والذكاء الاصطناعي، وتطوير وتصميم الألعاب.','هنا لا نتعلّم كيف نستخدم التكنولوجيا فقط، بل كيف نصنعها.','ننتظركم في اليوم المفتوح.'],
+  eng:["Hi! I'm Omar,","from the School of Computing and Informatics at Al Hussein Technical University.","We have four majors: Computer Science, Cyber Security,","Data Science and Artificial Intelligence, and Game Design and Development.","Here we don't just learn how to use technology. We learn how to make it.","See you on Open Day!"]},
+ {id:'noqta',voice:'jo',rh:'46%',ar:'نقطة',en:'Noqta',
+  school:['جامعة الحسين التقنية كلها','All of HTU'],
+  intro:['مكعب حي انولد من نقطة. رفيق الطالب الجديد، وبيعرّفه على الكليات الأربع.','A living cube born from a dot. The new student’s buddy, who introduces the four schools.'],
+  majors:[['الهندسة التكنولوجية','Engineering Technology'],['الحاسوب والمعلوماتية','Computing and Informatics'],['هندسة البيئة المبنية','Built Environment Engineering'],['العلوم الاجتماعية والأساسية','Social and Basic Sciences']],
+  url:'https://htu.edu.jo/htu-schools',
+  jo:['هاي! أنا نُقطة،','ورح أكون معكم بجامعة الحسين التقنية.','جامعتنا من مبادرات مؤسسة ولي العهد،','والتعلّم فيها مبني على المشاريع.','فيها أربع كليات: الهندسة التكنولوجية، والحاسوب والمعلوماتية،','وهندسة البيئة المبنية، والعلوم الاجتماعية والأساسية.','يلا نتعرّف عليها سوا!'],
+  msa:['مَرحباً! أنا نُقطة،','رفيقتُكم في جامعة الحسين التقنيّة.','جامعتُنا إحدى مبادرات مؤسّسة وليّ العهد،','والتعلّم فيها قائمٌ على المشاريع.','فيها أربع كلّيات: الهندسة التكنولوجيّة، والحاسوب والمعلوماتيّة،','وهندسة البيئة المبنيّة، والعلوم الاجتماعيّة والأساسيّة.','هيّا نتعرّفْ عليها معاً!'],
+  eng:["Hi! I'm Noqta,","your buddy at Al Hussein Technical University.","HTU is one of the Crown Prince Foundation's initiatives,","and learning here is project based.","We have four schools: Engineering Technology, Computing and Informatics,","Built Environment Engineering, and Social and Basic Sciences.","Let's explore them together!"]}
+];
+
+const TEAM=[
+ {id:'bolt',name:['بولت','Bolt'],role:['دليل الحرم ومستضيف اليوم المفتوح','Campus guide and Open Day host'],pers:['روبوت مبسوط دايماً، شاطر بإيديه، وفضولي.','A cheerful robot, handy and always curious.'],kit:['مفتاح ربط، وكرة هولوغرام، ووجه بيبتسم على الشاشة.','A wrench, a hologram orb and a smile on the visor.']},
+ {id:'yazan',name:['يزن','Yazan'],role:['مرشد الزوّار','Visitor guide'],pers:['طالب ودود وفضولي، بيرحّب بالكل وبيدلّهم عالطريق.','A friendly, curious student who welcomes everyone and shows the way.'],kit:['شنطة كحلي وشاشة كود طايرة فوق إيده.','A navy backpack and a floating code window.']},
+ {id:'saqr',name:['صقر','Saqr'],role:['تعويذة الفعاليات والرياضة','Mascot for events and sports'],pers:['صقر آلي جريء، كله طاقة، وبحب الأفكار الجديدة.','A bold robot falcon, full of energy, who loves a new idea.'],kit:['طاقية HTU، ومفتاح ربط، ولمبة أفكار مضوية.','An HTU cap, a wrench and a glowing idea bulb.']}
+];
+
+const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
+let en=false, member=0;
+const L=()=>en?1:0;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* hero lineup */
+$('#lineup').innerHTML=LINE.map((c,i)=>`<li class="fig${c.extra?' extra':''}" style="--s:${c.s};--i:${i}">
+  <button type="button" data-go="${c.id}"><img src="assets/${c.id}.png" alt=""><span class="tag"></span></button></li>`).join('');
+$('#lineup').addEventListener('click',e=>{
+  const b=e.target.closest('[data-go]'); if(!b) return;
+  const i=TEAM.findIndex(m=>m.id===b.dataset.go);
+  if(i>-1){showMember(i);$('#team').scrollIntoView()} else $('#'+b.dataset.go).scrollIntoView();
+});
+
+/* lead sections */
+const ICON='<svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>';
+$('#leads').innerHTML=LEADS.map(c=>`
+<section class="lead${c.flip?' flip':''}" id="${c.id}">
+  <div class="wrap">
+    <div class="about">
+      <h2 data-k="name"></h2>
+      <p class="school" data-k="school"></p>
+      <p class="intro" data-k="intro"></p>
+      <ul class="majors" data-k="majors"></ul>
+      <details><summary data-en="Read the full script">النص كامل</summary><p class="script" data-k="script"></p></details>
+      <a class="more" href="${c.url}" target="_blank" rel="noopener" data-en="More on htu.edu.jo">أكتر على htu.edu.jo</a>
+    </div>
+    <div>
+      <div class="reel paused">
+        <div class="bars"></div>
+        <img class="who" style="--rh:${c.rh}" src="assets/${c.id}.png" alt="">
+        <div class="low"><p class="cap"></p></div>
+        <span class="note"></span>
+        <button class="play" type="button">${ICON}</button>
+      </div>
+    </div>
+  </div>
+</section>`).join('');
+
+/* reel player: plays assets/audio/<id>-<jo|msa|en>.mp3 when it exists, silent captions otherwise */
+const players=LEADS.map(c=>{
+  const root=$('#'+c.id), reel=$('.reel',root), cap=$('.cap',root), bars=$('.bars',root), note=$('.note',root), btn=$('.play',root);
+  let i=0, timer=null, audio=null, hasAudio=false, userStopped=false;
+  const lines=()=>en?c.eng:c[c.voice];
+  const dur=t=>Math.max(1800,t.length*75);
+  function label(){
+    btn.setAttribute('aria-label',reel.classList.contains('paused')?(en?'Play preview':'شغّل المعاينة'):(en?'Pause preview':'وقّف المعاينة'));
+    note.textContent=hasAudio?(en?'Voice test':'تجربة صوت'):(en?'Preview, no sound yet':'معاينة، لسا بدون صوت');
+  }
+  function paint(){
+    const t=lines()[i];
+    cap.textContent=t; cap.classList.remove('in'); void cap.offsetWidth; cap.classList.add('in');
+    bars.innerHTML=lines().map((x,k)=>`<i class="${k<i?'done':k===i?'now':''}" style="--d:${dur(x)}ms"></i>`).join('');
+  }
+  function tick(){timer=setTimeout(()=>{i=(i+1)%lines().length;paint();tick()},dur(lines()[i]))}
+  function play(){
+    stopAll(); reel.classList.remove('paused'); folded(); paint(); // keep the guide off the captions
+    if(hasAudio){audio.currentTime=0;i=0;paint();audio.play().catch(()=>pause())} else tick();
+    label();
+  }
+  function pause(){clearTimeout(timer);timer=null;audio&&audio.pause();reel.classList.add('paused');label()}
+  function reset(){
+    pause(); i=0; hasAudio=false; paint(); label();
+    audio=new Audio(`assets/audio/${c.id}-${en?'en':c.voice}.mp3`);
+    const mine=audio;
+    mine.onloadedmetadata=()=>{if(audio===mine){hasAudio=true; if(timer) pause(); label()}};
+    mine.ontimeupdate=()=>{ // captions follow the voice by share of characters
+      const all=lines(), total=all.reduce((n,x)=>n+x.length,0); let acc=0,k=0;
+      for(;k<all.length-1;k++){acc+=all[k].length; if(mine.currentTime/mine.duration<acc/total) break}
+      if(k!==i){i=k;paint()}
+    };
+    mine.onended=pause;
+  }
+  btn.addEventListener('click',()=>{if(reel.classList.contains('paused')){userStopped=false;play()}else{userStopped=true;pause()}});
+  new IntersectionObserver(([e])=>{
+    if(!e.isIntersecting) pause();
+    else if(!still && !hasAudio && !userStopped) play();
+  },{threshold:.6}).observe(reel);
+  return {reset,pause,root,c};
+});
+function stopAll(){players.forEach(p=>p.pause())}
+
+function fillLeads(){
+  players.forEach(({root,c,reset})=>{
+    $('[data-k=name]',root).textContent=en?c.en:c.ar;
+    $('[data-k=school]',root).textContent=c.school[L()];
+    $('[data-k=intro]',root).textContent=c.intro[L()];
+    $('[data-k=majors]',root).innerHTML=c.majors.map(m=>`<li>${m[L()]}</li>`).join('');
+    $('[data-k=script]',root).textContent=(en?c.eng:c[c.voice]).join(' ');
+    $('.who',root).alt=en?c.en:c.ar;
+    reset();
+  });
+}
+
+/* rest of the team */
+function showMember(i){
+  member=i; const m=TEAM[i];
+  $('#tabs').innerHTML=TEAM.map((t,k)=>`<button type="button" role="tab" aria-selected="${k===i}" data-i="${k}">${t.name[L()]}</button>`).join('');
+  const img=$('#p-img');
+  if(!img.src.endsWith(m.id+'.png')) img.replaceWith(Object.assign(new Image(),{id:'p-img',src:`assets/${m.id}.png`}));
+  $('#p-img').alt=m.name[L()];
+  $('#p-role').textContent=m.role[L()];
+  $('#p-pers').textContent=m.pers[L()];
+  $('#p-kit').textContent=m.kit[L()];
+}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-i]'); if(b){showMember(+b.dataset.i);$(`#tabs [data-i="${b.dataset.i}"]`).focus()}});
+
+/* scrolling guide: one character explains the section on screen */
+const GUIDE={
+  rana:['rana','هاي قسمي! اكبسوا زر التشغيل واسمعوني.','This is my part! Press play to see my introduction.'],
+  omar:['omar','دوري! هون تخصصات الحاسوب الأربعة.','My turn! Here are the four computing majors.'],
+  noqta:['noqta','أنا بعرّفكم على الجامعة كلها، الكليات الأربع.','I introduce the whole university, all four schools.'],
+  team:['bolt','وهدول باقي الفريق. اكبسوا على الاسم وتعرّفوا عليهم.','Here is the rest of the team. Tap a name to meet them.'],
+  idea:['yazan','هون الفكرة: وين رح تشوفونا باليوم المفتوح.','This is the idea: where you will meet us on Open Day.'],
+  photos:['noqta','هون رح تكون صوركم إنتو، من جوّا الجامعة.','Your own photos from inside the university will go here.'],
+  asks:['saqr','وهاد اللي بنحتاجه من الدكاترة عشان نكمّل.','And this is what we need from our doctors to carry on.']
+};
+let where=null, quiet=false, fold=null;
+function guide(){
+  const g=$('#guide'); g.hidden=!where; if(!where) return;
+  const [who,ar,eng]=GUIDE[where], img=$('#g-img');
+  if(!img.src.endsWith(who+'.png')) img.replaceWith(Object.assign(new Image(),{id:'g-img',src:`assets/${who}.png`,alt:''}));
+  $('#g-text').textContent=en?eng:ar;
+  $('#g-link').textContent=en?'Take the building tour':'خدوا جولة بالمبنى';
+  $('#g-bubble').hidden=quiet;
+  $('#g-x').setAttribute('aria-label',en?'Hide the text':'خبّي الحكي');
+  $('#g-char').setAttribute('aria-label',en?'Show what the guide says':'ورجيني شو بيحكي المرشد');
+  $('#g-char').setAttribute('aria-expanded',!quiet);
+  clearTimeout(fold); if(!quiet) fold=setTimeout(folded,7000); // fold away so it does not cover the page
+}
+function folded(){$('#g-bubble').hidden=true; $('#g-char').setAttribute('aria-expanded',false)}
+function spot(){
+  const mid=innerHeight*.55; let found=null;
+  for(const id in GUIDE){const r=document.getElementById(id).getBoundingClientRect(); if(r.top<mid && r.bottom>0) found=id}
+  if(found!==where){where=found;guide()}
+}
+addEventListener('scroll',spot,{passive:true}); addEventListener('resize',spot);
+$('#g-x').onclick=()=>{quiet=true;guide()};
+$('#g-char').onclick=()=>{quiet=!$('#g-bubble').hidden;guide()};
+
+/* language */
+$$('[data-en]').forEach(el=>el.dataset.ar=el.textContent);
+function render(){
+  const html=document.documentElement;
+  html.lang=en?'en':'ar'; html.dir=en?'ltr':'rtl';
+  $$('[data-en]').forEach(el=>el.textContent=en?el.dataset.en:el.dataset.ar);
+  const lb=$('#lang'); lb.textContent=en?'العربية':'English'; lb.lang=en?'ar':'en';
+  $$('.fig').forEach((li,i)=>{const n=en?LINE[i].en:LINE[i].ar; $('.tag',li).textContent=n; $('img',li).alt=n});
+  fillLeads(); showMember(member); guide(); spot();
+}
+$('#lang').addEventListener('click',()=>{en=!en;render()});
+render();
+</script>
+</body>
+</html>

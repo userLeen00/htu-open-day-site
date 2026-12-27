@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جولة بالمبنى الجديد: HTU اليوم المفتوح</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#007FA3; --teal-deep:#00556D; --teal-pale:#D5EBF1;
+  --red:#D7212C; --cream:#FAF8F5; --ink:#112530;
+  --display:'Lalezar','SF Arabic','Geeza Pro',sans-serif;
+  --body:'Readex Pro','SF Arabic','Geeza Pro',system-ui,sans-serif;
+  --out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);background:var(--teal);color:var(--cream);line-height:1.7}
+::selection{background:var(--red);color:var(--cream)}
+a{color:inherit;text-underline-offset:.25em}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:8px}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.2;text-wrap:balance}
+.wrap{width:min(1240px,100% - 2rem);margin-inline:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}
+.brand{font-family:var(--display);font-size:1.7rem;line-height:1;text-decoration:none}
+nav{display:flex;align-items:center;gap:1.4rem;font-size:.95rem}
+.lang{border:1.5px solid currentColor;border-radius:99px;padding:.25rem 1rem}
+h1{font-size:clamp(2.4rem,4.5vw,3.8rem)}
+.lede{max-width:56ch}
+
+main{display:grid;grid-template-columns:max-content minmax(280px,1fr);grid-template-areas:"map head" "map panel" "map stops";grid-template-rows:auto auto 1fr;column-gap:2rem;row-gap:1rem;align-items:start;padding-bottom:1.5rem}
+.head{grid-area:head}
+.map{grid-area:map;position:relative;direction:ltr;width:min(620px,58vw,(100svh - 96px) * .68);min-width:360px;aspect-ratio:1000/1470;border-radius:22px;overflow:hidden;background:var(--teal-pale);box-shadow:0 30px 60px -28px rgba(0,25,35,.6)}
+.map svg{display:block;width:100%;height:100%}
+.pin{position:absolute;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink);z-index:4}
+.pin i{width:18px;height:18px;border-radius:50%;background:var(--cream);border:5px solid var(--red);box-shadow:0 3px 8px rgba(0,30,40,.35);transition:scale .25s var(--out)}
+.pin span{background:var(--cream);border-radius:99px;padding:.05rem .65rem;font-size:clamp(.62rem,1.1vw,.82rem);font-weight:500;white-space:nowrap;box-shadow:0 3px 10px rgba(0,30,40,.2)}
+.pin:hover i{scale:1.3}
+.pin[aria-current="true"] span{background:var(--ink);color:var(--cream)}
+.walker{position:absolute;height:11%;translate:-100% -88%;transition:left 1s var(--out),top 1s var(--out);pointer-events:none;z-index:3}
+.walker img{height:100%;width:auto;max-width:none;filter:drop-shadow(0 8px 6px rgba(0,30,40,.4));transform-origin:bottom}
+.walker.go img{animation:hop .25s ease-in-out 4}
+@keyframes hop{50%{transform:translateY(-12%) rotate(-3deg)}}
+.stamp{position:absolute;left:14px;bottom:12px;background:var(--ink);color:var(--cream);font-size:.75rem;border-radius:99px;padding:.15rem .8rem}
+html[lang="ar"] .stamp,html[lang="ar"] .pin span{direction:rtl}
+
+.panel{grid-area:panel;background:var(--cream);color:var(--ink);border-radius:24px;padding:1.3rem 1.5rem}
+.host{font-size:.95rem;color:var(--teal-deep);font-weight:500}
+.panel h2{font-size:clamp(1.7rem,2.6vw,2.3rem);margin:.15rem 0 .5rem}
+.panel p.say{min-height:5.2em}
+.photo{position:relative;height:150px;border-radius:14px;margin:.9rem 0;display:grid;place-items:center;text-align:center;padding:1rem;font-size:.9rem;font-weight:500;color:var(--teal-deep);overflow:hidden;background:radial-gradient(rgba(0,127,163,.35) 1.8px,transparent 2.2px) 0 0/20px 20px,var(--teal-pale)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.acts{display:flex;flex-wrap:wrap;gap:.6rem}
+.acts button{border:1.5px solid var(--ink);border-radius:99px;padding:.3rem 1.1rem;font-weight:500}
+.acts button.main{background:var(--red);border-color:var(--red);color:var(--cream)}
+[hidden]{display:none!important}
+
+.stops{grid-area:stops;list-style:none;display:flex;flex-wrap:wrap;gap:.5rem}
+.stops button{border:1.5px solid rgba(250,248,245,.65);border-radius:99px;padding:.3rem 1rem;font-size:.92rem}
+.stops button[aria-current="true"]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+
+@media (max-width:880px){
+  main{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "map" "panel" "stops";grid-template-rows:none}
+  .map{width:min(100%,520px);min-width:0;justify-self:center}
+  .pin span{display:none}
+  .pin[aria-current="true"] span{display:block}
+  .stamp{font-size:.6rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="preload" href="brand/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="brand/leen.css">
+</head>
+<body>
+<script src="brand/leen.js" data-foot></script>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html" dir="ltr">HTU</a>
+    <nav>
+      <a href="characters.html" data-en="The team">الفريق</a>
+      <button class="lang" id="lang" type="button">English</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="head">
+      <h1 data-en="Inside the New Building">جولة بالمبنى الجديد</h1>
+      <p class="lede" data-en="Pick a place and its character walks there to explain it, or start the tour and follow along.">اختاروا مكان والكاركتر تبعه بيمشي لهناك وبيشرح، أو ابدأوا الجولة وامشوا معه.</p>
+    </div>
+    <div class="map" id="map">
+      <svg id="art" viewBox="0 0 1000 1470" aria-hidden="true"></svg>
+      <div class="walker" id="walker"><img id="who" src="assets/noqta.png" alt=""></div>
+      <span class="stamp" data-en="From the building plan. Booth places are approximate.">عن مخطط المبنى، وأماكن البوثات تقريبية</span>
+    </div>
+    <aside class="panel" aria-live="polite">
+      <p class="host" id="host"></p>
+      <h2 id="title"></h2>
+      <p class="say" id="say"></p>
+      <div class="photo"><span id="ph"></span></div>
+      <div class="acts">
+        <button class="main" type="button" id="tour"></button>
+        <button type="button" id="next" data-en="Next stop">المحطة الجاي</button>
+        <button type="button" id="listen" hidden></button>
+      </div>
+    </aside>
+    <ul class="stops" id="stops"></ul>
+  </main>
+</div>
+
+<script>
+// at = position on the plan (same 1000 x 1470 grid as the drawing). audio = file in assets/audio/ (used only if it exists).
+const STOPS=[
+ {id:'gate', at:[915,1185], who:'noqta', audio:'noqta-jo',
+  t:['المدخل','Entrance'], n:['نقطة','Noqta'],
+  s:['أهلاً وسهلاً بالمبنى الجديد! من هون بتبلّش الجولة. وإذا ضعتوا، دوّروا على المكعب الأحمر.','Welcome to the New Building! The tour starts here. If you get lost, look for the red cube.']},
+ {id:'lounge', at:[620,1320], who:'yazan', audio:'guide-lounge',
+  t:['القعدة الخلفية','Back lounge'], n:['يزن','Yazan'],
+  s:['هاي القعدة الخلفية عند أسطرلاب: كراسي وكنبايات. خدوا راحتكم واتعرّفوا على ناس جداد.','This is the back lounge by Astrolabe, with chairs and sofas. Take your time and meet new people.']},
+ {id:'astrolabe', at:[300,1160], who:'bolt', audio:'guide-astrolabe',
+  t:['أسطرلاب','Astrolabe'], n:['بولت','Bolt'],
+  s:['وهون كافيه أسطرلاب. خدوا قهوتكم قبل ما تكمّلوا اللف.','And here is Astrolabe coffee house. Grab a coffee before you carry on.']},
+ {id:'soft', at:[650,400], who:'yazan', audio:'guide-soft',
+  t:['Soft Area','Soft Area'], n:['يزن','Yazan'],
+  s:['هاي الـ Soft Area. اقعدوا على الكنبايات المتعرّجة وارتاحوا شوي بين بوث وبوث.','This is the Soft Area. Sit on the curvy sofas and rest a little between booths.']},
+ {id:'booths', at:[640,105], who:'saqr', audio:'guide-booths',
+  t:['البوثات','Booths'], n:['صقر','Saqr'],
+  s:['البوثات موزّعة حوالين الـ Soft Area. وقّفوا عند أي طاولة واسألوا الطلاب عن التخصص والمشاريع وحياة الجامعة.','The booths are around the Soft Area. Stop at any table and ask the students about majors, projects and campus life.']},
+ {id:'eng', at:[890,480], who:'rana', audio:'rana-msa',
+  t:['بوث الهندسة التكنولوجية','Engineering Technology booth'], n:['رنا','Rana'],
+  s:['عنّا أربع تخصصات: الميكانيك، والكهربا، والطاقة، والصناعي. وهون الفكرة ما بتضل على الورق.','Four majors: Mechanical, Electrical, Energy and Industrial Engineering. Here an idea does not stay on paper.']},
+ {id:'sci', at:[690,765], who:'omar', audio:'omar-jo',
+  t:['بوث الحاسوب والمعلوماتية','Computing and Informatics booth'], n:['عمر','Omar'],
+  s:['علم الحاسوب، والأمن السيبراني، وعلم البيانات والذكاء الاصطناعي، وتصميم وتطوير الألعاب. هون بنتعلّم كيف نعمل التكنولوجيا.','Computer Science, Cyber Security, Data Science and AI, and Game Design and Development. Here we learn how to make technology.']},
+ {id:'theater', at:[245,340], who:'bolt', audio:'guide-theater',
+  t:['المسرح','Theater'], n:['بولت','Bolt'],
+  s:['هاد المسرح. إذا في كلمة ترحيب أو عرض، هون مكانه. ادخلوا واقعدوا وين ما بدكم.','This is the theater. A welcome talk or a show would be here. Come in and sit anywhere.']},
+ {id:'wc', at:[735,935], who:'noqta', audio:'guide-wc',
+  t:['الحمامات','Restrooms'], n:['نقطة','Noqta'],
+  s:['الحمامات على يمين الممر، والدرج جنبها.','The restrooms are on the right of the corridor, with the stairs next to them.']}
+];
+
+/* ---------- map art: the floor plan, seen from above with a little depth ---------- */
+const INK='#112530', RED='#D7212C', TEAL='#007FA3', CREAM='#FAF8F5';
+const box=(x,y,w,h,fill,r=0,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" ${extra}/>`;
+const raised=(x,y,w,h,fill,r=6,d=9)=>box(x+d,y+d,w,h,'rgba(17,37,48,.16)',r)+box(x,y,w,h,fill,r);
+const line=(d,c=INK,w=9,extra='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+const dot=(x,y,r,fill)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+
+// floor and zones
+let art=box(0,0,1000,1470,'#D5EBF1')+box(28,55,925,1400,CREAM,8);
+art+=box(34,61,371,676,'#F6DADC')+box(411,61,536,725,'#E3F1F5')+box(34,1095,913,354,'#F1EADF');
+// theater: stage and seat rows
+art+=raised(150,665,185,62,'#A9151F',10);
+for(let r=0;r<11;r++){const y=113+r*41.5, x=r%2?164:154, n=r%2?7:8; for(let i=0;i<n;i++) art+=box(x+i*23.4,y,19,27,r%2?'#E8505A':RED,6)}
+// soft area: the two curvy sofas and the small tables
+const sofa=(d,c)=>line(d,'rgba(17,37,48,.16)',40,'transform="translate(9 10)"')+line(d,c,40)+line(d,'rgba(250,248,245,.45)',8);
+art+=sofa('M655 215 C705 215 710 265 668 270 C630 278 640 325 606 322 C580 318 586 262 598 240 C610 220 632 212 655 215 Z',TEAL);
+art+=sofa('M634 462 C680 462 668 520 652 542 C640 568 668 590 700 604 C738 626 722 668 690 664 C660 660 650 628 625 626 C592 634 572 612 592 580 C612 556 608 540 598 516 C590 486 608 462 634 462 Z',RED);
+[[815,262],[815,425],[815,592]].forEach(([x,y])=>{[[0,-40],[40,0],[0,40],[-40,0]].forEach(([a,b])=>art+=dot(x+a,y+b,13,'#7FBFD1')); art+=dot(x+6,y+7,27,'rgba(17,37,48,.14)')+dot(x,y,27,'#FFFFFF')});
+// booths around the soft area: table with a coloured front
+const booth=(x,y,w,h,c)=>raised(x,y,w,h,'#FFFFFF',8)+(w>h?box(x+8,y+h-14,w-16,8,c,4):box(x+8,y+8,8,h-16,c,4));
+art+=booth(430,78,130,46,TEAL)+booth(578,78,125,46,RED)+booth(718,78,100,46,TEAL);
+art+=booth(880,110,48,150,RED)+booth(872,330,52,115,TEAL)+booth(872,465,52,115,RED)+booth(866,640,52,110,TEAL);
+art+=booth(420,180,48,120,RED)+booth(420,320,48,120,TEAL);
+art+=booth(575,734,100,46,TEAL)+booth(688,734,130,46,RED);
+// core block: stairs, lifts, restrooms
+const stairs=(x,y,w,h)=>{let t=raised(x,y,w,h,'#C9D3D8',4); for(let k=y+40;k<y+h-30;k+=17) t+=line(`M${x+18} ${k}H${x+w-18}`,'#7D919B',4); return t+line(`M${x+w/2} ${y+40}V${y+h-45}`,'#7D919B',4)};
+art+=raised(14,800,382,295,'#B7C4CA',6)+raised(563,792,378,285,'#B7C4CA',6);
+art+=stairs(32,818,118,258)+stairs(822,806,108,258);
+art+=box(170,815,115,115,'#E8EEF0',4)+box(300,815,82,180,'#E8EEF0',4);
+[[310,828],[310,912]].forEach(([x,y])=>art+=box(x,y,62,70,'#94A8B1',4));
+[[158,1025],[225,1025],[300,1010]].forEach(([x,y])=>art+=box(x,y,62,62,'#E8EEF0',3)+line(`M${x} ${y}l62 62M${x+62} ${y}l-62 62`,'#7D919B',3));
+art+=box(668,806,140,258,'#E8EEF0',4);
+for(let i=0;i<3;i++){const x=694+i*38; art+=box(x,814,28,44,'#94A8B1',10)+box(x,1010,28,44,'#94A8B1',10)+box(700+i*36,908,26,44,TEAL,8)}
+art+=box(576,806,70,105,'#E8EEF0',4)+box(576,965,70,105,'#E8EEF0',4);
+// Astrolabe counter and the back lounge
+art+=raised(215,1105,170,105,'#6B4A36',10)+box(228,1118,144,40,'#8C6449',6)+[252,300,348].map(x=>dot(x,1185,12,CREAM)).join('');
+const couch=(x,y,w,h,c)=>raised(x,y,w,h,c,22)+box(x+10,y+10,w-20,h-20,'rgba(250,248,245,.25)',16);
+art+=couch(70,1150,58,150,TEAL)+couch(150,1340,150,58,RED)+couch(420,1145,140,56,RED)+couch(760,1290,58,120,TEAL);
+[[200,1275],[455,1285],[520,1375],[690,1180]].forEach(([x,y])=>{[[-42,0],[42,0],[0,42]].forEach(([a,b])=>art+=dot(x+a,y+b,14,'#C9B89E')); art+=dot(x+6,y+7,28,'rgba(17,37,48,.14)')+dot(x,y,28,'#FFFFFF')});
+// walls and doors
+art+=line('M28 55H953V298M953 395V440M953 565V610M953 715V1095M953 1190V1262M953 1352V1455H28V55',INK,10);
+art+=line('M405 60V105M405 165V640M405 695V740H20M20 798H400M160 742V798','#41606E',9);
+[[300,395],[440,565],[610,715],[1098,1190],[1262,1352]].forEach(([a,b])=>{const m=(a+b)/2; art+=line(`M953 ${a}L908 ${m-4}M953 ${b}L908 ${m+4}`,RED,7)});
+art+=line('M405 105l48 48M405 695l-48 -48',TEAL,6);
+// columns
+[[36,45,27,45],[195,45,72,20],[390,45,22,45],[617,42,22,45],[760,42,70,18],[940,48,25,42],[32,250,28,50],[28,580,28,46],[385,250,22,45],[378,578,22,42],[612,245,23,45],[604,575,22,42],[935,245,25,46],[928,395,22,45],[928,565,24,45],[350,1420,25,42],[590,1400,25,48],[915,1362,25,48]].forEach(([x,y,w,h])=>art+=box(x,y,w,h,INK,3));
+document.getElementById('art').innerHTML=art;
+
+/* ---------- stops ---------- */
+const $=id=>document.getElementById(id);
+let en=false, cur=0, touring=false, timer=null, audio=null;
+const L=()=>en?1:0;
+const at=s=>[s.at[0]/10+'%',s.at[1]/14.7+'%'];
+
+STOPS.forEach((s,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='pin'; b.dataset.i=i;
+  const [x,y]=at(s); b.style.left=x; b.style.top=y; b.innerHTML='<i></i><span></span>';
+  $('map').appendChild(b);
+  $('stops').insertAdjacentHTML('beforeend',`<li><button type="button" data-i="${i}"></button></li>`);
+});
+
+// keep place labels inside the map, at least 8px from its edges
+function fit(){
+  const m=$('map').getBoundingClientRect();
+  document.querySelectorAll('.pin span').forEach(el=>{
+    el.style.translate='';
+    if(!el.offsetWidth) return;
+    const r=el.getBoundingClientRect();
+    const dx=Math.max(0,m.left+8-r.left)-Math.max(0,r.right-m.right+8);
+    if(dx) el.style.translate=dx+'px';
+  });
+}
+addEventListener('resize',fit);
+document.fonts.ready.then(fit);
+function stopAudio(){ if(audio){audio.pause(); audio.onended=null} audio=null; }
+function show(i,{fromTour=false}={}){
+  cur=(i+STOPS.length)%STOPS.length; const s=STOPS[cur];
+  if(!fromTour) endTour(); stopAudio(); clearTimeout(timer);
+  $('who').src=`assets/${s.who}.png`;
+  const w=$('walker'), [x,y]=at(s); w.style.left=x; w.style.top=y;
+  w.classList.remove('go'); void w.offsetWidth; w.classList.add('go');
+  $('host').textContent=en?`${s.n[1]} explains`:`${s.n[0]} بيشرح`;
+  if(!en && s.who==='rana') $('host').textContent='رنا بتشرح';
+  $('title').textContent=s.t[L()];
+  $('say').textContent=s.s[L()];
+  const ph=$('ph').parentNode; ph.querySelector('img')?.remove();
+  $('ph').textContent=en?`A real photo goes here: ${s.t[1]}`:`هون صورة حقيقية: ${s.t[0]}`;
+  const img=new Image(); img.alt=s.t[L()]; img.onerror=()=>img.remove(); img.src=`assets/campus/${s.id}.jpg`; ph.appendChild(img);
+  document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===cur));
+  fit();
+  // voice, only when the file is there
+  $('listen').hidden=true;
+  const a=new Audio(`assets/audio/${en?s.audio.replace(/-(jo|msa)$/,'-en')+(s.audio.startsWith('guide')?'-en':''):s.audio}.mp3`);
+  audio=a; a.onplay=a.onpause=labels;
+  a.onloadedmetadata=()=>{ if(audio!==a) return; $('listen').hidden=false;
+    if(touring){ clearTimeout(timer); a.play().then(()=>a.onended=()=>step()).catch(()=>timer=setTimeout(step,7000)); } };
+  if(touring) timer=setTimeout(step,7000);
+}
+function step(){ if(!touring) return; if(cur===STOPS.length-1){endTour();return} show(cur+1,{fromTour:true}); }
+function endTour(){ touring=false; clearTimeout(timer); labels(); }
+function labels(){
+  $('tour').textContent=touring?(en?'Stop the tour':'وقّف الجولة'):(en?'Start the tour':'ابدأوا الجولة');
+  $('listen').textContent=audio&&!audio.paused?(en?'Pause':'وقّفوا'):(en?'Listen':'اسمعوا');
+}
+$('tour').onclick=()=>{ if(touring){endTour(); stopAudio()} else {touring=true; labels(); show(0,{fromTour:true})} };
+$('next').onclick=()=>show(cur+1);
+$('listen').onclick=()=>{ endTour(); if(audio.paused) audio.play(); else audio.pause(); };
+document.addEventListener('click',e=>{const b=e.target.closest('[data-i]'); if(b) show(+b.dataset.i)});
+
+document.querySelectorAll('[data-en]').forEach(el=>el.dataset.ar=el.textContent);
+function render(){
+  document.documentElement.lang=en?'en':'ar'; document.documentElement.dir=en?'ltr':'rtl';
+  document.querySelectorAll('[data-en]').forEach(el=>el.textContent=en?el.dataset.en:el.dataset.ar);
+  $('lang').textContent=en?'العربية':'English';
+  document.querySelectorAll('.pin').forEach(b=>b.querySelector('span').textContent=STOPS[b.dataset.i].t[L()]);
+  document.querySelectorAll('.stops button').forEach(b=>b.textContent=STOPS[b.dataset.i].t[L()]);
+  labels(); show(cur);
+}
+$('lang').onclick=()=>{en=!en; render()};
+render();
+</script>
+</body>
+</html>

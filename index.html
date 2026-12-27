@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTU مع نقطة</title>
+<meta name="description" content="جولة تفاعلية بجامعة الحسين التقنية مع نقطة: مشاريع الطلاب، والـ Clubs، وخريطة الـ Open Day.">
+<meta name="theme-color" content="#D7212C">
+<link rel="stylesheet" href="v2/fonts/fonts.css">
+<link rel="stylesheet" href="app/site.css"><link rel="stylesheet" href="app/openday.css">
+<script type="importmap">{"imports":{"three":"./v2/vendor/three.module.js","three/addons/":"./v2/vendor/addons/"}}</script>
+<link rel="preload" href="brand/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="brand/leen.css">
+</head>
+<body data-tone="dark">
+<script src="brand/leen.js" data-foot></script>
+<div id="load"><b></b><span data-en="Noqta is on the way">نقطة جاي بالطريق</span></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="gate" role="region" aria-label="HTU" hidden>
+  <p class="g-t" data-en="Welcome to Al Hussein Technical University">أهلا فيكم بجامعة الحسين التقنية</p>
+  <p class="g-s" data-en="I'm Noqta, and we start with Open Day.">أنا نقطة، وبنبلّش من الـ Open Day.</p>
+  <div id="g-bar" role="progressbar" aria-label="Loading"><i></i></div>
+  <button type="button" id="g-tap" class="pix" hidden><i class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span data-en="Click anywhere">اكبسوا وين ما كان</span></button>
+</div>
+<header>
+  <a class="logo pix" href="#openday" data-go="openday"><svg role="img" aria-label="HTU" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 330">
+<g id="pixels"><rect x="40" y="30" width="28" height="28" rx="7"/><rect x="14" y="166" width="32" height="32" rx="8"/><rect x="368" y="4" width="34" height="34" rx="8"/><rect x="494" y="42" width="28" height="28" rx="7"/></g>
+<path d="M92 60h44v72H92zM92 172h108V68h40v208c0 8 4 12 12 12h18v38h-32c-24 0-38-14-38-38v-74h-64v112H92z"/>
+<path d="M262 62h146v46h-52v66h-46v-66h-48zM310 196h46v130h-46z"/>
+<path d="M430 92h42v116c0 48 18 72 48 72s46-24 46-72V106h40v104c0 78-34 118-88 118s-88-40-88-118z" transform="translate(6 0)"/>
+</svg>
+</a>
+  <nav id="menu" class="pix"><a href="#openday" data-go="openday" lang="en">Open Day</a><a href="#uni" data-go="uni" data-en="Schools and majors">الكليات والتخصصات</a><a href="#stem" data-go="stem" data-en="What we build">شو بنبني</a><a href="#clubs" data-go="clubs" lang="en">Clubs</a><a href="#world" data-go="world" lang="en">International Relations</a><a href="characters.html" data-en="Characters">الشخصيات</a><button type="button" data-light aria-pressed="false" data-en="Light version">نسخة خفيفة</button></nav>
+  <button id="lang" class="pix" type="button"></button>
+  <button id="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="menu"></button>
+</header>
+<nav id="rail" aria-label="الفصول"><a href="#openday" data-go="openday"><span lang="en">Open Day</span></a><a href="#hero" data-go="hero"><span data-en="Our university">جامعتنا</span></a><a href="#uni" data-go="uni"><span data-en="Schools and majors">الكليات والتخصصات</span></a><a href="#stem" data-go="stem"><span lang="en">STEM car</span></a><a href="#foc" data-go="foc"><span lang="en">FOC and Python</span></a><a href="#design" data-go="design"><span lang="en">Engineering Design</span></a><a href="#drone" data-go="drone"><span lang="en">Drones Lab</span></a><a href="#ring" data-go="ring"><span lang="en">Robot Sumo and RoboFight</span></a><a href="#clubs" data-go="clubs"><span lang="en">Clubs</span></a><a href="#world" data-go="world"><span lang="en">International Relations</span></a><i></i></nav>
+<main>
+  <section data-ch="openday" id="openday" style="--len:2" aria-label="Open Day">
+    <div class="pane">
+      <div class="beat pix" data-at="0.0,0.125" data-l="open1" inert>
+        <h2 lang="en">Open Day</h2><p data-en="The day we open the doors to new students and their parents.">اليوم اللي بنفتح فيه الأبواب للطلاب الجداد وأهاليهم.</p><ul class="do"><li data-w="خدوا" data-en="Take your turn in the Balador app">خدوا دوركم من تطبيق بلادور</li><li data-en="Noqta flies you around the whole building">نقطة بلفّ فيكم المبنى كله عالدرون</li><li data-en="Move the drone with the arrows whenever you like">وبأي لحظة، حرّكوا الدرون بالأسهم</li></ul>
+      </div>
+      <div class="beat pix" data-at="0.145,0.265" data-l="open2" inert>
+        <h2 lang="en">Soft Area</h2><p data-en="The middle of the building: sofas in the centre, booths all around.">نص المبنى: كنبايات بالنص، والبوثات حواليها.</p><ul class="do"><li data-w="قرّبوا" data-en="Come close to the tables">قرّبوا على الطاولات</li><li data-w="وجرّبوا" data-en="Try the projects yourselves">جرّبوا المشاريع بإيدكم</li><li data-w="واسألوا" data-en="Ask the students who built them">اسألوا الطلاب اللي بنوها</li></ul>
+      </div>
+      <div class="beat pix" data-at="0.285,0.405" data-l="open3" inert>
+        <h2 lang="en">Engineering</h2><p data-en="Here are the engineering students and their projects.">هون طلاب الهندسة ومشاريعهم.</p><ul class="do"><li data-w="أول" data-en="Ask: what was the first thing you built?">اسألوهم: شو أول إشي بنيتوه؟</li><li data-w="سيارة" data-en="See the STEM car">شوفوا سيارة الـ STEM</li><li data-w="والدرون" data-en="And see the drone">وشوفوا الدرون</li></ul>
+      </div>
+      <div class="beat pix" data-at="0.425,0.545" data-l="open4" inert>
+        <h2 lang="en">Computing</h2><p data-en="Ask a student from each major:">اسألوا طالب من كل تخصص:</p><ul class="do"><li data-w="كيف" data-en="What is your day like?">كيف يومك؟</li><li data-w="أكتر" data-en="Which course did you love most?">شو أكتر مادة حبّيتها؟</li><li data-w="الدكاترة" data-en="Parents can ask the professors about the plan, training and jobs">والأهل بيسألوا الدكاترة عن الخطة والتدريب والشغل</li></ul>
+      </div>
+      <div class="beat pix" data-at="0.565,0.675" data-l="open5" inert>
+        <h2 lang="en">Students & Clubs</h2><p data-en="Your new friends may be right here.">صحابكم الجداد ممكن يكونوا هون.</p><ul class="do"><li data-w="شوفوا" data-en="Find who loves the same thing">شوفوا مين بحب نفس الإشي</li><li data-w="بتسجّلوا" data-en="And ask how to join">واسألوا كيف بتسجّلوا</li></ul>
+      </div>
+      <div class="beat pix" data-at="0.695,0.785" data-l="open6" inert>
+        <h2 lang="en">Theater</h2><p data-en="Shows and welcome talks happen here.">هون العروض وكلمات الترحيب.</p><ul class="do"><li data-w="ادخلوا" data-en="Come in">ادخلوا</li><li data-w="واقعدوا" data-en="And sit anywhere you like">واقعدوا وين ما بدكم</li></ul>
+      </div>
+      <div class="beat pix" data-at="0.8,0.845" data-l="open7" inert>
+        <h2 lang="en">Restrooms</h2><p data-en="The restrooms are on the way to the lounge.">الحمامات بالطريق للـ lounge.</p>
+      </div>
+      <div class="beat pix" data-at="0.855,0.895" data-l="open8" inert>
+        <h2 lang="en">Astrolabe</h2><p data-en="Your coffee, then you carry on.">قهوتكم، وبعدين بتكمّلوا اللف.</p>
+      </div>
+      <div class="beat pix" data-at="0.902,0.938" data-l="open9" inert>
+        <h2 lang="en">Back lounge</h2><p data-en="Sit down and rest a little.">اقعدوا وارتاحوا شوي.</p>
+      </div>
+      <div class="beat pix" data-at="0.948,1" data-l="open10" inert>
+        <h2 data-en="See you there">بنستنّاكم</h2><p data-en="See you at Open Day. Noqta will be at the door.">بنستنّاكم بالـ Open Day، ونقطة بكون عالباب.</p>
+      </div>
+    </div>
+  </section>
+  <section data-ch="hero" id="hero" style="--len:1.9" aria-label="HTU">
+    <div class="pane">
+      <div class="beat hero" data-at="0,0.42" inert>
+        <h1 data-en="Welcome to Al Hussein Technical University">أهلا فيكم بجامعة الحسين التقنية</h1>
+        <p data-en="I'm Noqta. Scroll down with me and I'll show you what we build here, and who with.">أنا نقطة. انزلوا معي وبورجيكم شو بنبني هون، ومع مين.</p>
+        <div id="vote" class="pix"><b data-en="Which Noqta voice sounds most like us?">أي صوت لنقطة بشبهنا أكتر؟</b>
+          <div class="nums"><button type="button" class="pix" data-v="1">1</button><button type="button" class="pix" data-v="2">2</button><button type="button" class="pix" data-v="3">3</button><button type="button" class="pix" data-v="4">4</button></div>
+          <button type="button" class="btn pix" id="v-pick"></button><button type="button" class="lnk" id="v-res"></button><button type="button" class="lnk" id="v-zero" hidden data-en="Start again">ابدأوا من جديد</button><span id="v-msg" role="status"></span></div>
+        <div class="row"><a class="btn k pix" href="#openday" data-go="openday" data-en="Open Day map">خريطة الـ Open Day</a></div>
+      </div>
+    </div>
+  </section>
+  <section data-ch="uni" id="uni" style="--len:6" aria-label="الجامعة">
+    <div class="pane">
+      <div class="beat pix" data-at="0.0,0.167" data-l="uni1" inert>
+        <h2 data-en="Who are we?">مين إحنا؟</h2><p data-en="Al Hussein Technical University is a Crown Prince Foundation initiative, in the heart of King Hussein Business Park: you study with companies as your neighbours.">جامعة الحسين التقنية من مبادرات مؤسسة ولي العهد، وبقلب مجمع الملك الحسين للأعمال: بتدرسوا، والشركات جيرانكم.</p><ul class="do"><li data-w="بتصمّموا" data-en="You design">بتصمّموا</li><li data-w="وبتبنوا" data-en="You build">بتبنوا</li><li data-w="وبتجرّبوا" data-en="You test">بتجرّبوا</li><li data-w="بتتدرّبوا" data-en="You train in a company before you graduate">بتتدرّبوا بشركة قبل ما تتخرّجوا</li></ul>
+      </div>
+      <div class="beat pix" data-at="0.175,0.386" data-l="uni2" inert>
+        <h2 lang="en">Engineering Technology</h2><ul class="gain"><li data-w="Mechanical"><b lang="en">Mechanical</b><span data-en="Cars, aviation and factories">سيارات، وطيران، ومصانع</span></li><li data-w="Electrical"><b lang="en">Electrical</b><span data-en="Power, robots and automation">كهربا، وروبوتات، وأتمتة</span></li><li data-w="Energy"><b lang="en">Energy</b><span data-en="Renewables and solutions that save">طاقة متجددة وحلول بتوفّر</span></li><li data-w="Industrial"><b lang="en">Industrial</b><span data-en="A faster, better factory">مصنع أسرع وبجودة أعلى</span></li></ul>
+      </div>
+      <div class="beat pix" data-at="0.394,0.589" data-l="uni3" inert>
+        <h2 lang="en">Computing and Informatics</h2><ul class="gain"><li data-w="Computer"><b lang="en">Computer Science</b><span data-en="Programs and websites">برامج ومواقع</span></li><li data-w="Cyber"><b lang="en">Cyber Security</b><span data-en="Protecting networks and data">حماية الشبكات والبيانات</span></li><li data-w="Data"><b lang="en">Data Science and AI</b><span data-en="Computers that learn from data">كمبيوتر بتعلّم من البيانات</span></li><li data-w="Game"><b lang="en">Game Design and Development</b><span data-en="Your own game, even in VR">لعبتكم، وحتى بالـ VR</span></li></ul>
+      </div>
+      <div class="beat pix" data-at="0.597,0.792" data-l="uni4" inert>
+        <h2 lang="en">Built Environment Engineering</h2><p data-en="From the first sketch to the last floor.">من أول رسمة لآخر طابق.</p><ul class="gain"><li data-w="Architectural"><b lang="en">Architectural Engineering</b><span data-en="They design the building">بصمّموا المبنى</span></li><li data-w="Civil"><b lang="en">Civil Engineering</b><span data-en="They keep it standing, and look after roads and water networks">بخلّوه واقف، وعليهم الطرق وشبكات المي</span></li></ul>
+      </div>
+      <div class="beat pix" data-at="0.8,1" data-l="uni5" inert>
+        <h2 lang="en">Social and Basic Sciences</h2><p data-en="This school is for all of you, whatever your major.">هاي الكلية إلكم كلكم، شو ما كان تخصصكم.</p><ul class="gain two"><li data-w="رياضيات"><b lang="en">Functional Math</b><span data-en="A strong base for every course">أساس صح لكل المواد</span></li><li data-w="وفيزيا"><b lang="en">Functional Physics</b><span data-en="How things work">كيف الأشياء بتشتغل</span></li><li data-w="ولغات"><b lang="en">Languages</b><span data-en="English, French, German, Spanish and more">إنجليزي، وفرنسي، وألماني، وإسباني، وغيرهم</span></li><li data-w="Entrepreneurship"><b lang="en">Entrepreneurship Bootcamp</b><span data-en="An idea becomes a business">الفكرة بتصير مشروع</span></li><li data-w="Leadership"><b lang="en">Leadership Camp</b><span data-en="You learn to lead a team">بتتعلّموا تقودوا فريق</span></li><li data-w="يعني"><b lang="en">Professional Skills</b><span data-en="You speak and convince with confidence">بتحكوا وبتقنعوا بثقة</span></li></ul>
+      </div>
+    </div>
+  </section>
+  <section data-ch="stem" id="stem" style="--len:5.2" aria-label="STEM">
+    <div class="pane">
+      <div class="beat pix" data-at="0.0,0.245" data-l="stem1" inert>
+        <h2 data-en="What is the STEM car?">شو هي سيارة الـ STEM؟</h2><p data-en="Your first project at the university. You get parts on a table, and you leave with a car that drives itself.">أول مشروع إلكم بالجامعة. بتستلموا قطع على الطاولة، وبتطلعوا بسيارة بتمشي لحالها.</p><ul class="parts"><li data-s="0.05" data-w="هيكل" data-en="Chassis">هيكل</li><li data-s="0.09" data-w="ومواتير" data-en="Motors">مواتير</li><li data-s="0.105" data-w="وعجال" data-en="Wheels">عجال</li><li data-s="0.13" data-w="وبطاريات" data-en="Batteries">بطاريات</li><li data-s="0.17" data-w="وأردوينو" data-en="Arduino board">لوحة أردوينو</li><li data-s="0.2" data-w="وحسّاسات" data-en="Distance sensors">حسّاسات</li></ul>
+      </div>
+      <div class="beat pix" data-at="0.285,0.485" data-l="stem2" inert>
+        <h2 data-en="How does it drive itself?">كيف بتمشي لحالها؟</h2><p data-en="The sensors measure how far the wall is, and your code decides where to turn.">الحسّاسات بتقيس البعد عن الحيط، والكود تبعكم بقرّر وين تلفّ.</p><ul class="do"><li data-en="It hit the wall? That is normal">ضربت بالحيط؟ عادي</li><li data-en="Change one number in the code">غيّروا رقم بالكود</li><li data-en="And try again">وجرّبوا كمان مرة</li></ul>
+      </div>
+      <div class="beat pix" data-at="0.515,0.765" data-l="stem3" inert>
+        <h2 data-en="Where do you build it?">وين بتبنوها؟</h2><p data-en="In the Makerspace and the Hackerspace, as a team, with the engineers and your instructors.">بالـ Makerspace والـ Hackerspace: إنتو فريق، ومعكم المهندسين ومدرّسين المادة.</p><ul class="do"><li data-w="طابعات" data-en="3D printers">طابعات ثلاثية الأبعاد</li><li data-w="ليزر" data-en="Laser cutters">قصّ ليزر</li><li data-w="وعدّة" data-en="Tools for every job">عدّة لكل شغلة</li><li data-w="وقطع" data-en="Parts you can borrow">قطع بتستعيروها</li></ul>
+      </div>
+      <div class="beat pix" data-at="0.83,1" data-l="stem4" inert>
+        <h2 data-en="It made it! What did you learn?">وصلت! شو تعلّمتوا؟</h2><ul class="do"><li data-w="ميكانيك" data-en="Mechanics">ميكانيك</li><li data-w="وكهربا" data-en="Electronics">كهربا</li><li data-w="وبرمجة" data-en="Coding">برمجة</li><li data-w="وشغل" data-en="Teamwork">شغل فريق</li></ul><p data-en="All of it in one project.">كلهم بمشروع واحد.</p>
+      </div>
+    </div>
+  </section>
+  <section data-ch="foc" id="foc" style="--len:4" aria-label="FOC">
+    <div class="pane">
+      <div class="beat pix" data-at="0.0,0.33" data-l="foc1" inert>
+        <h2 data-en="Your first line of code">أول سطر كود</h2><p data-en="FOC, Fundamentals of Computing, is the basic coding course that every major takes. You write in Python, and it is fine if this is your first time.">الـ FOC، يعني Fundamentals of Computing: مادة كود أساسية بتاخدها كل التخصصات. بتكتبوا بلغة Python، وما في مشكلة إذا هاي أول مرة.</p><ul class="do"><li data-en="You write the code">بتكتبوا الكود</li><li data-en="You run it">بتشغّلوه</li><li data-en="You fix it until it works">بتصلّحوه لحد ما يزبط</li></ul>
+      </div>
+      <div class="beat pix" data-at="0.37,0.63" data-l="foc2" inert>
+        <h2 data-en="What do you gain?">شو بتستفيدوا؟</h2><ul class="do"><li data-w="خطوة" data-en="You think step by step">بتفكّروا خطوة خطوة</li><li data-w="وتقسّموا" data-en="You split a big problem into small ones">بتقسّموا المشكلة الكبيرة لمشاكل صغيرة</li><li data-w="وتلاقوا" data-en="You find the mistake, and fix it">بتلاقوا الغلط، وبتصلّحوه</li><li data-w="الأساس" data-en="You build the base for every programming course after it">بتأسّسوا لكل مواد البرمجة اللي بعدها</li></ul>
+      </div>
+      <div class="beat pix foc" data-at="0.67,1" inert>
+        <h2 id="foc-t"></h2><p id="foc-d"></p>
+        <ol id="foc-code" dir="ltr" lang="en"></ol>
+        <p id="foc-msg" role="status"></p><p id="foc-hint" role="status" hidden></p>
+        <div id="foc-ops" dir="ltr"></div>
+        <div class="row"><button class="btn pix" id="foc-run" type="button"></button><button class="btn k pix" id="foc-del" type="button"></button></div>
+        <div id="foc-lv"></div>
+      </div>
+    </div>
+  </section>
+  <section data-ch="design" id="design" style="--len:2.6" aria-label="Engineering Design">
+    <div class="pane">
+      <div class="beat pix" data-at="0.04,0.49" data-l="design1" inert>
+        <h2 lang="en">Engineering Design</h2><p data-en="You start with a real problem: how do we pick fruit without bruising it?">بتبدأوا بمشكلة حقيقية: كيف نقطف الفاكهة بدون ما نخرّبها؟</p><ul class="do"><li data-w="بتفهموا" data-en="You understand the problem">بتفهموا المشكلة</li><li data-w="وبترسموا" data-en="You sketch ideas">بترسموا أفكار</li><li data-w="وبتنقّوا" data-en="You choose the best one">بتنقّوا أحسن وحدة</li><li data-w="وبتبنوها" data-en="And you build it">وبتبنوها</li></ul>
+      </div>
+      <div class="beat pix" data-at="0.56,1" data-l="design2" inert>
+        <h2 data-en="In front of people, with a cup">قدّام الناس، وفي كاس</h2><p data-en="You leave this course able to:">بتطلعوا من هاي المادة وإنتو بتعرفوا:</p><ul class="do"><li data-w="تحلّوا" data-en="Solve a problem from zero">تحلّوا مشكلة من الصفر</li><li data-w="وتشتغلوا" data-en="Work as a team">تشتغلوا فريق</li><li data-w="وتشرحوا" data-en="Explain your idea with confidence">تشرحوا فكرتكم بثقة</li></ul>
+      </div>
+    </div>
+  </section>
+  <section data-ch="drone" id="drone" style="--len:5.2" aria-label="Drones Lab">
+    <div class="pane">
+      <div class="beat pix" data-at="0.0,0.245" data-l="drone1" inert>
+        <div class="lab"><img src="assets/logos/drones-lab.svg" alt="HTU Drones Lab" width="64" height="64"><h2 lang="en">Drones Lab</h2></div><p data-en="Here you build a drone piece by piece.">هون بتركّبوا الدرون قطعة قطعة.</p><ul class="parts"><li data-s="0.04" data-w="الهيكل" lang="en">Frame</li><li data-s="0.1" data-w="والأذرع" lang="en">Arms</li><li data-s="0.115" data-w="والمراوح" lang="en">Propellers</li><li data-s="0.14" data-w="والبطارية" lang="en">Battery</li><li data-s="0.19" data-w="والكاميرا" lang="en">Camera</li></ul>
+      </div>
+      <div class="beat pix" data-at="0.275,0.49" data-l="drone2" inert>
+        <h2 lang="en">Simulator</h2><p data-en="Before it flies for real, you train on the screen. You crash, press Reset and fly again.">قبل ما تطير جد، بتتدرّبوا عالشاشة. بتوقعوا، بتكبسوا Reset، وبترجعوا تطيروا.</p><ul class="do"><li data-w="بتتدرّبوا" data-en="You learn the controls without fear">بتتعلّموا التحكّم بدون خوف</li><li data-w="بنكسر" data-en="Nothing breaks">ولا إشي بنكسر</li></ul>
+      </div>
+      <div class="beat pix" data-at="0.53,0.785" data-l="drone3" inert>
+        <h2 data-en="We are flying!">طرنا!</h2><ul class="do"><li data-w="بتوازنوها" data-en="You balance it">بتوازنوها</li><li data-w="وبتمرّقوها" data-en="You take it through the hoops">بتمرّقوها من الحلقات</li><li data-w="ورشات" data-en="Workshops">ورشات</li><li data-w="وسباقات" data-en="Races where students build, program and pilot">سباقات، الطلاب ببنوا وببرمجوا وبسوقوا فيها</li></ul>
+      </div>
+      <div class="beat pix" data-at="0.85,1" data-l="drone4" style="bottom:9%;translate:none" inert>
+        <h2 data-en="All in one lab">كلهم بمختبر واحد</h2><p data-en="Design, coding and flying.">تصميم، وبرمجة، وطيران.</p>
+      </div>
+    </div>
+  </section>
+  <section data-ch="ring" id="ring" style="--len:3.8" aria-label="Robot Sumo and RoboFight">
+    <div class="pane">
+      <div class="beat pix" data-at="0.0,0.14" data-l="ring0" inert>
+        <h2 data-en="Robots that compete">روبوتات بتنافس</h2><p data-en="This is one of the things students do outside lectures.">هاي من الفعاليات اللي بعملوها الطلاب برّا المحاضرات.</p><ul class="do"><li data-w="ببنوا" data-en="They build the robot from zero">ببنوا الروبوت من الصفر</li><li data-w="محلية" data-en="They compete in Jordan">بشاركوا بمسابقات محلية</li><li data-w="وعالمية" data-en="And in international competitions">وبمسابقات عالمية</li></ul>
+      </div>
+      <div class="beat pix" data-at="0.18,0.5" data-l="ring1" inert>
+        <h2 lang="en">Robot Sumo</h2><p data-en="Two robots, one ring. Whoever crosses the white line loses.">روبوتين وحلبة. اللي بطلع برّا الخط الأبيض خسران.</p><p data-en="More than 230 teams joined the fourth national championship, and a team from our university took the title.">بالبطولة الوطنية الرابعة شارك أكتر من 230 فريق، وفريق من جامعتنا أخد اللقب.</p>
+        <p data-en="You are the orange one. Tap fast and push!">إنتو البرتقالي. اكبسوا بسرعة وادفعوا!</p>
+        <div id="bar" dir="ltr" aria-hidden="true"></div>
+        <div class="row"><button class="btn pix" id="push" type="button"></button><span id="score" aria-live="polite"></span></div>
+      </div>
+      <div class="beat pix" data-at="0.62,1" data-l="ring2" inert>
+        <h2 lang="en">RoboFight</h2><p data-en="Combat robots, designed and built by students.">روبوتات قتال، الطلاب بصمّموها وببنوها بإيدهم.</p><ul class="do"><li data-w="بلفّ" data-en="One spins: a drum that hits">واحد بلفّ: أسطوانة بتضرب</li><li data-w="بقلب" data-en="One flips: a flipper that lifts">وواحد بقلب: قلّابة بترفع</li><li data-w="بتعلّمكم" data-en="Every hit teaches you where to make the design stronger">كل ضربة بتعلّمكم وين تقوّوا التصميم</li></ul>
+      </div>
+    </div>
+  </section>
+  <section data-ch="clubs" id="clubs" style="--len:2.6" aria-label="Clubs">
+    <div class="pane">
+      <div class="beat mid" data-at="0.0,0.66" inert>
+        <h2 data-en="Who are your new friends?">مين صحابكم الجداد؟</h2>
+        <p data-en="Every cube is a club. Tap one and it will introduce itself.">كل مكعب Club. اكبسوا عليه وبعرّفكم على حاله.</p>
+      </div>
+      <div class="beat low" data-at="0.0,0.66" inert>
+        <div id="clubs-list"></div>
+      </div>
+      <div class="beat pix" data-at="0.74,1" data-l="clubs2" inert>
+        <h2 lang="en">Student Affairs</h2><p data-en="Everything you do outside the lecture comes from here: 13 sport teams, music, scouts and volunteering.">كل اللي بتعملوه برّا المحاضرة بطلع من هون: 13 فريق رياضي، وموسيقى، وكشافة، وتطوّع.</p><ul class="tags r"><li lang="en" data-w="باسكت">Basketball</li><li lang="en" data-w="وفوتبول">Football</li><li lang="en" data-w="وتايكواندو">Taekwondo</li><li lang="en" data-w="موسيقى">Music band</li><li lang="en" data-w="وكشافة">Scouts</li><li lang="en" data-w="وتطوّع">Volunteering</li><li lang="en" data-w="MUN">HTU MUN</li></ul>
+      </div>
+    </div>
+  </section>
+  <section data-ch="world" id="world" style="--len:2.6" aria-label="International Relations">
+    <div class="pane">
+      <div class="beat pix" data-at="0.04,0.42" data-l="world1" inert>
+        <h2 lang="en">International Relations Office</h2><p data-en="They run International Week on campus.">همّ اللي بنظّموا الـ International Week بالجامعة.</p><ul class="do"><li data-w="ثقافات" data-en="New cultures">ثقافات جديدة</li><li data-w="ولغات" data-en="Languages from all over the world">لغات من كل العالم</li><li data-w="وناس" data-en="People you meet without leaving campus">ناس بتتعرّفوا عليهم وإنتو بالجامعة</li></ul>
+      </div>
+      <div class="beat pix" data-at="0.5,1" data-l="world2" inert>
+        <h2 data-en="An exchange semester abroad">فصل تبادل برّا الأردن</h2><ul class="tags"><li lang="en" data-w="فرنسا">France</li><li lang="en" data-w="وإسبانيا">Spain</li><li lang="en" data-w="وإيطاليا">Italy</li><li lang="en" data-w="وألمانيا">Germany</li><li data-w="وخيارات" data-en="And more">وأكتر</li></ul><p data-en="You study a semester there and come back with:">بتدرسوا فصل هناك، وبترجعوا معكم:</p><ul class="do"><li data-w="بلغة" data-en="A stronger language">لغة أقوى</li><li data-w="وصحاب" data-en="New friends">صحاب جداد</li><li data-w="وخبرة" data-en="An experience you won&#39;t forget">خبرة ما بتنتسى</li></ul>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="tourbar" class="pix" role="region" data-st="off">
+  <button type="button" id="b-play" class="btn pix"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M4 3h4v14H4zM12 3h4v14h-4z"/><path class="pl" d="M5 2h3v2h3v2h3v2h3v4h-3v2h-3v2H8v2H5z"/></svg><span></span></button>
+  <div class="b-mid"><span id="b-name"></span><div id="b-dots" aria-hidden="true"></div></div>
+  <button type="button" id="b-next" class="ic"><span></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 2h3v2h3v2h3v2h2V2h3v16h-3v-6h-2v2H9v2H6v2H3z"/></svg></button>
+  <p id="b-end"></p><button type="button" id="b-walk" class="btn pix"></button><button type="button" id="b-again"></button>
+</div>
+<div id="card" role="status" inert><p id="c-k"></p><h2 id="c-t"></h2><p id="c-s"></p><div class="c-w"><span id="c-n"></span><div id="c-d" aria-hidden="true"></div></div><button type="button" id="c-skip" class="btn pix"></button></div>
+<div id="bub" aria-live="polite"></div>
+<div id="club" class="pix" role="status"><button id="club-x" type="button" aria-label="سكّروا">×</button><h3 id="club-n"></h3><p id="club-d"></p><small data-en="Members and achievements will go here.">قريباً: الأعضاء والإنجازات.</small></div>
+<div id="end">
+  <h2 data-en="See you on campus">بنستناكم بالجامعة</h2>
+  <p class="big" data-en="Bring your parents and your questions. Noqta will be at the door.">جيبوا أهاليكم وأسئلتكم، ونقطة بكون عالباب.</p>
+  <div class="row"><a class="btn pix" href="#openday" data-go="openday" data-en="Back to Open Day">ارجعوا للـ Open Day</a><a class="btn k pix" href="characters.html" data-en="Meet the characters">تعرّفوا على الشخصيات</a><a href="https://htu.edu.jo/ar" data-en="The official HTU website">موقع الجامعة الرسمي</a></div>
+  <footer><p data-en="A student proposal for Open Day. This is a prototype, not the official HTU website.">مقترح من طلاب الجامعة لليوم المفتوح. هاد نموذج أولي، مش الموقع الرسمي.</p><a href="https://www.instagram.com/htujo/" data-en="Instagram">إنستغرام</a></footer>
+</div>
+<audio id="au" preload="auto"></audio>
+<script type="module" src="app/main.js"></script>
+</body>
+</html>
